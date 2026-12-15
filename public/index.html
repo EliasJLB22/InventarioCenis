@@ -105,6 +105,16 @@ kbd{background:var(--surface-v);border:1px solid var(--outline-v);border-bottom-
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;color:#fff}
 .pill.click{cursor:pointer}.pill.click:hover{background:rgba(255,255,255,.26)}
+.profile-avatar{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--profile-color,#fff);color:#17324d;font-size:10px;font-weight:800;letter-spacing:.2px}
+.profile-sheet .sub{margin:8px 0 18px;line-height:1.5}
+.profile-preview{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--surface-v);margin:16px 0}
+.profile-preview .profile-avatar{width:52px;height:52px;font-size:18px}
+.profile-preview strong,.profile-preview small{display:block}.profile-preview small{color:var(--on-surface-v);font-size:12px;margin-top:3px;word-break:break-all}
+.profile-colors{display:flex;gap:10px;align-items:center;margin:8px 0 18px}
+.profile-color{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--outline-v)}
+.profile-color.selected{border-color:var(--surface);box-shadow:0 0 0 2px var(--primary)}
+.profile-session-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--outline-v);padding-top:16px;margin-top:16px}
+.profile-session-actions .btn{padding:10px 12px}
 .dot{width:8px;height:8px;border-radius:50%;background:#fff}
 .dot.blink{animation:blink .7s infinite alternate}
 @keyframes blink{from{opacity:.25}to{opacity:1}}
@@ -375,7 +385,7 @@ kbd{background:var(--surface-v);border:1px solid var(--outline-v);border-bottom-
           <div class="ht"><h1 id="h-t"></h1><p id="h-s"></p></div>
           <div class="menuwrap"><button class="ibtn" data-a="menu" aria-label="Más opciones" data-i="more" data-s="24"></button><div id="menu"></div></div>
         </div>
-        <div class="chips"><span class="pill" id="h-sync"></span><button class="pill click" id="h-user" data-a="menu" title="Cuenta institucional"></button></div>
+        <div class="chips"><span class="pill" id="h-sync"></span><button class="pill click" id="h-user" data-a="profile" title="Abrir mi perfil" aria-label="Abrir mi perfil"></button></div>
         <div class="stats" id="stats"></div>
       </div>
     </header>
@@ -656,6 +666,16 @@ const colorTexto = t => colorBase(t.trim() ? hash(t.trim().toLowerCase()) % PALE
 let productos = [], prestamos = [], movimientos = [];
 let sync = "CONECTANDO";
 let usuarioActual = null;
+const COLORES_PERFIL = ["#c7e9ff", "#c8f7df", "#ffe4ad", "#e4d5ff", "#ffd6df", "#dce7f4"];
+function leerPerfilLocal() {
+  if (!usuarioActual) return {};
+  try { return JSON.parse(localStorage.getItem(`inventario_perfil_${usuarioActual.uid}`) || "{}"); }
+  catch (_) { return {}; }
+}
+function nombrePerfil() { return leerPerfilLocal().nombre || usuarioActual?.nombre || "Institucional"; }
+function inicialesPerfil(nombre = nombrePerfil()) {
+  return nombre.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join("").toLocaleUpperCase("es") || "?";
+}
 let unsubs = [];
 let modo = localStorage.getItem("tema") || "SISTEMA";
 let tab = 0;
@@ -1211,7 +1231,10 @@ function renderHero() {
   $("#h-s").textContent = tab === 0 ? "Material disponible para préstamo" : tab === 1 ? `${pend} pendiente${pend === 1 ? "" : "s"} de devolución` : "Auditoría de movimientos";
   const S = { CONECTANDO: ["Conectando…", "#fff", 1], SINCRONIZADO: ["Sincronizado", "#7FE3B0", 0], PENDIENTE: ["Guardando…", "#FFD68A", 1], SIN_CONEXION: ["Sin conexión", "#FFD68A", 0], ERROR: ["Error de sincronización", "#FF8A94", 0] }[sync];
   $("#h-sync").innerHTML = `<span class="dot ${S[2] ? "blink" : ""}" style="background:${S[1]}"></span>${S[0]}`;
-  $("#h-user").innerHTML = `${ico("person", 16)}<span>${esc(usuarioActual?.nombre || "Institucional")}</span>`;
+  const perfil = leerPerfilLocal();
+  const etiqueta = nombrePerfil();
+  const colorPerfil = COLORES_PERFIL.includes(perfil.color) ? perfil.color : COLORES_PERFIL[0];
+  $("#h-user").innerHTML = `<span class="profile-avatar" style="--profile-color:${colorPerfil}">${esc(inicialesPerfil(etiqueta))}</span><span>${esc(etiqueta)}</span>`;
 
   const st = $("#stats");
   if (tab !== 0) { st.innerHTML = ""; return; }
@@ -1411,7 +1434,7 @@ function abrirMenu() {
   if (m.innerHTML) { m.innerHTML = ""; return; }
   const T = [["SISTEMA", "Tema del sistema", "auto"], ["CLARO", "Tema claro", "light"], ["OSCURO", "Tema oscuro", "dark"]];
   m.innerHTML = `<div class="pop">
-    <div class="user-info"><b>${esc(usuarioActual?.nombre || "")}</b><small>${esc(usuarioActual?.correo || "")}</small></div><hr>
+    <div class="user-info"><b>${esc(nombrePerfil())}</b><small>${esc(usuarioActual?.correo || "")}</small><small>Preferencias guardadas en este navegador</small></div><hr>
     ${T.map(([k, l, i]) => `<button data-a="tema" data-k="${k}">${ico(i, 20)}${l}${modo === k ? `<span class="ck">${ico("check", 20)}</span>` : ""}</button>`).join("")}<hr>
     <button data-a="exp-inv">${ico("download", 20)}Exportar inventario (Excel)</button>
     <button data-a="exp-pre">${ico("download", 20)}Exportar préstamos (Excel)</button><hr>
@@ -1439,6 +1462,48 @@ const campo = (id, et, val = "", tipo = "text", err = "", extra = "") =>
 const campoNotas = (id, et, val = "", ph = "") =>
   `<div class="field" data-f="${id}"><label for="${id}">${et}</label><textarea id="${id}" placeholder="${esc(ph)}">${esc(val)}</textarea></div>`;
 const marcar = (m, id, mal, msg) => { const f = $(`[data-f=${id}]`, m); f.classList.toggle("bad", mal); if (msg) $(".err", f).textContent = msg; return mal; };
+
+function abrirPerfil() {
+  if (!usuarioActual) return;
+  cerrarMenu();
+  const perfil = leerPerfilLocal();
+  let color = COLORES_PERFIL.includes(perfil.color) ? perfil.color : COLORES_PERFIL[0];
+  const actual = perfil.nombre || usuarioActual.nombre || "";
+  const m = modal(`<div class="profile-sheet">
+    <div class="big" data-i="person" data-s="28"></div><h2>Mi perfil</h2>
+    <p class="sub">Personaliza cómo se ve tu perfil en este dispositivo. Estos cambios son solo visuales: no modifican tu cuenta institucional ni el inventario.</p>
+    <div class="profile-preview"><span class="profile-avatar" id="profile-preview-avatar" style="--profile-color:${color}">${esc(inicialesPerfil(actual))}</span><span><strong id="profile-preview-name">${esc(actual)}</strong><small>${esc(usuarioActual.correo || "")}</small></span></div>
+    <form novalidate>${campo("profile-name", "Nombre visible", actual, "text", "Escribe un nombre", 'maxlength="32"')}
+    <label style="display:block;font-size:13px;font-weight:600;margin:4px 0 8px">Color del avatar</label>
+    <div class="profile-colors" role="group" aria-label="Color del avatar">${COLORES_PERFIL.map((c, i) => `<button type="button" class="profile-color ${c === color ? "selected" : ""}" data-profile-color="${c}" style="background:${c}" aria-label="Color ${i + 1}" aria-pressed="${c === color}"></button>`).join("")}</div>
+    <div class="actions"><button type="button" class="btn text" data-x>Cerrar</button><button type="button" class="btn text" id="profile-reset">Restablecer</button><button class="btn">Guardar perfil</button></div></form>
+    <div class="profile-session-actions"><button type="button" class="btn tonal" id="profile-switch">Cambiar cuenta</button><button type="button" class="btn danger" id="profile-logout">Cerrar sesión</button></div>
+  </div>`);
+  const nombreInput = $("#profile-name", m);
+  const previewName = $("#profile-preview-name", m), previewAvatar = $("#profile-preview-avatar", m);
+  const actualizarVista = () => { const nombre = nombreInput.value.trim() || actual || "Institucional"; previewName.textContent = nombre; previewAvatar.textContent = inicialesPerfil(nombre); previewAvatar.style.setProperty("--profile-color", color); };
+  nombreInput.addEventListener("input", actualizarVista);
+  $$("[data-profile-color]", m).forEach(b => b.addEventListener("click", () => {
+    color = b.dataset.profileColor;
+    $$("[data-profile-color]", m).forEach(s => { const selected = s === b; s.classList.toggle("selected", selected); s.setAttribute("aria-pressed", String(selected)); });
+    actualizarVista();
+  }));
+  $("#profile-reset", m).addEventListener("click", () => {
+    localStorage.removeItem(`inventario_perfil_${usuarioActual.uid}`);
+    m.cerrar(); renderTodo(); toast("Perfil restablecido en este navegador.");
+  });
+  $("#profile-switch", m).addEventListener("click", () => { m.cerrar(); cambiarCuenta(); });
+  $("#profile-logout", m).addEventListener("click", () => { m.cerrar(); cerrarSesion(); });
+  $("form", m).addEventListener("submit", e => {
+    e.preventDefault();
+    const nombre = nombreInput.value.trim();
+    if (!nombre) return marcar(m, "profile-name", true, "Escribe un nombre");
+    try {
+      localStorage.setItem(`inventario_perfil_${usuarioActual.uid}`, JSON.stringify({ nombre: nombre.slice(0, 32), color }));
+      m.cerrar(); renderTodo(); toast("Perfil guardado en este navegador.");
+    } catch (_) { toast("No se pudo guardar el perfil en este navegador."); }
+  });
+}
 
 const CATEGORIAS_BASE = ["Electrónica", "Cables", "Herramientas", "Computación", "Libros", "Deportes", "Otros"];
 
@@ -1631,6 +1696,7 @@ document.addEventListener("click", e => {
   switch (a) {
     case "tab": irA(+b.dataset.k); break;
     case "menu": abrirMenu(); break;
+    case "profile": abrirPerfil(); break;
     case "tema": modo = b.dataset.k; localStorage.setItem("tema", modo); aplicarTema(); cerrarMenu(); renderTodo(); break;
     case "ciclo-tema": modo = oscuro ? "CLARO" : "OSCURO"; localStorage.setItem("tema", modo); aplicarTema(); break;
     case "exp-inv": cerrarMenu(); exportarInventario(); break;
