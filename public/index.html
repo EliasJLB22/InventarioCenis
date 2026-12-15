@@ -105,13 +105,17 @@ kbd{background:var(--surface-v);border:1px solid var(--outline-v);border-bottom-
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;color:#fff}
 .pill.click{cursor:pointer}.pill.click:hover{background:rgba(255,255,255,.26)}
-.profile-avatar{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--profile-color,#fff);color:#17324d;font-size:10px;font-weight:800;letter-spacing:.2px}
+.profile-avatar{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--profile-color,#fff);color:#17324d;font-size:11px;font-weight:800;letter-spacing:.2px;box-shadow:0 0 0 2px rgba(255,255,255,.32)}
 .profile-sheet .sub{margin:8px 0 18px;line-height:1.5}
-.profile-preview{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--surface-v);margin:16px 0}
-.profile-preview .profile-avatar{width:52px;height:52px;font-size:18px}
+.profile-preview{display:flex;align-items:center;gap:16px;min-height:112px;padding:18px;border-radius:22px;background:linear-gradient(130deg,color-mix(in srgb,var(--primary) 15%,var(--surface)),var(--surface-v));border:1px solid color-mix(in srgb,var(--primary) 22%,var(--outline-v));margin:16px 0 20px}
+.profile-preview .profile-avatar{width:72px;height:72px;font-size:24px;box-shadow:0 0 0 4px var(--surface),0 5px 16px color-mix(in srgb,var(--profile-color,#c7e9ff) 60%,transparent)}
+.profile-preview strong{font-size:17px;line-height:22px}
+.profile-preview .profile-account{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:var(--on-surface-v);font-size:11px}
+.profile-preview .profile-account svg{width:14px;height:14px;color:var(--primary)}
 .profile-preview strong,.profile-preview small{display:block}.profile-preview small{color:var(--on-surface-v);font-size:12px;margin-top:3px;word-break:break-all}
 .profile-colors{display:flex;gap:10px;align-items:center;margin:8px 0 18px}
-.profile-color{width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--outline-v)}
+.profile-color{width:38px;height:38px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--outline-v);transition:transform .16s,box-shadow .16s}
+.profile-color:hover{transform:scale(1.1)}
 .profile-color.selected{border-color:var(--surface);box-shadow:0 0 0 2px var(--primary)}
 .profile-session-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--outline-v);padding-top:16px;margin-top:16px}
 .profile-session-actions .btn{padding:10px 12px}
@@ -1472,7 +1476,7 @@ function abrirPerfil() {
   const m = modal(`<div class="profile-sheet">
     <div class="big" data-i="person" data-s="28"></div><h2>Mi perfil</h2>
     <p class="sub">Personaliza cómo se ve tu perfil en este dispositivo. Estos cambios son solo visuales: no modifican tu cuenta institucional ni el inventario.</p>
-    <div class="profile-preview"><span class="profile-avatar" id="profile-preview-avatar" style="--profile-color:${color}">${esc(inicialesPerfil(actual))}</span><span><strong id="profile-preview-name">${esc(actual)}</strong><small>${esc(usuarioActual.correo || "")}</small></span></div>
+    <div class="profile-preview"><span class="profile-avatar" id="profile-preview-avatar" style="--profile-color:${color}">${esc(inicialesPerfil(actual))}</span><span><strong id="profile-preview-name">${esc(actual)}</strong><small class="profile-account">${ico("school", 14)}Cuenta institucional</small></span></div>
     <form novalidate>${campo("profile-name", "Nombre visible", actual, "text", "Escribe un nombre", 'maxlength="32"')}
     <label style="display:block;font-size:13px;font-weight:600;margin:4px 0 8px">Color del avatar</label>
     <div class="profile-colors" role="group" aria-label="Color del avatar">${COLORES_PERFIL.map((c, i) => `<button type="button" class="profile-color ${c === color ? "selected" : ""}" data-profile-color="${c}" style="background:${c}" aria-label="Color ${i + 1}" aria-pressed="${c === color}"></button>`).join("")}</div>
