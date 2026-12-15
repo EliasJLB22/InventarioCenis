@@ -1,0 +1,47 @@
+mutation SeedAllData @transaction {
+  user_insertMany(data: [
+    { fullName: "Alice Johnson", email: "alice@example.com", role: "Manager", status: "Active" },
+    { fullName: "Bob Smith", email: "bob@example.com", role: "Technician", status: "Active" },
+    { fullName: "Charlie Davis", email: "charlie@example.com", role: "Admin", status: "Inactive" }
+  ])
+  category_insertMany(data: [
+    { name: "Electronics", description: "Laptops, phones, and accessories" },
+    { name: "Furniture", description: "Office chairs and desks" },
+    { name: "Tools", description: "Maintenance and repair equipment" }
+  ])
+  item_insertMany(data: [
+    { name: "MacBook Pro", status: "Available", category: { id: "00000000-0000-0000-0000-000000000000" } },
+    { name: "Ergonomic Chair", status: "Borrowed", category: { id: "00000000-0000-0000-0000-000000000001" } },
+    { name: "Drill Set", status: "Maintenance", category: { id: "00000000-0000-0000-0000-000000000002" } }
+  ])
+  loan_insertMany(data: [
+    { 
+      startDate: "2023-10-01T10:00:00Z", 
+      expectedReturnDate: "2023-10-15T10:00:00Z", 
+      status: "Borrowed", 
+      user: { id: "00000000-0000-0000-0000-000000000000" }, 
+      item: { id: "00000000-0000-0000-0000-000000000000" } 
+    },
+    { 
+      startDate: "2023-10-05T09:00:00Z", 
+      expectedReturnDate: "2023-10-20T09:00:00Z", 
+      status: "Active", 
+      user: { id: "00000000-0000-0000-0000-000000000001" }, 
+      item: { id: "00000000-0000-0000-0000-000000000001" } 
+    }
+  ])
+  auditLog_insertMany(data: [
+    { 
+      timestamp: "2023-10-01T10:05:00Z", 
+      actionDescription: "Item checked out by Alice", 
+      item: { id: "00000000-0000-0000-0000-000000000000" }, 
+      user: { id: "00000000-0000-0000-0000-000000000000" } 
+    },
+    { 
+      timestamp: "2023-10-05T09:10:00Z", 
+      actionDescription: "Item maintenance started", 
+      item: { id: "00000000-0000-0000-0000-000000000002" }, 
+      user: { id: "00000000-0000-0000-0000-000000000001" } 
+    }
+  ])
+}

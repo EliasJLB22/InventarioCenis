@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#096DC5">
+<title>Inventario Cenis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23096DC5'/%3E%3Crect x='64' y='92' width='384' height='328' rx='32' fill='%23FFFFFF'/%3E%3Cg transform='translate(8 6)'%3E%3Cpath d='M390 156 A86 86 0 1 0 390 264 L358 238 A45 45 0 1 1 358 182 Z' fill='%23B8C0CC'/%3E%3Cpath d='M398 148 A86 86 0 1 0 398 256 L366 230 A45 45 0 1 1 366 174 Z' fill='%23154A96'/%3E%3Cpolygon points='340,174 368,190 340,206 312,190' fill='%23154A96'/%3E%3Cpolygon points='312,193 338,208 338,238 312,223' fill='%23154A96'/%3E%3Cpolygon points='368,193 342,208 342,238 368,223' fill='%23154A96'/%3E%3Cline x1='326' y1='182' x2='354' y2='198' stroke='%23FFFFFF' stroke-width='4'/%3E%3C/g%3E%3Cpolygon points='196,112 94,292 298,292' fill='%23FFFFFF' stroke='%23154A96' stroke-width='16' stroke-linejoin='round'/%3E%3Cpolygon points='196,150 126,272 266,272' fill='%23F2F7FD' stroke='%23154A96' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='196' cy='206' r='23' fill='%231B75D0' stroke='%23154A96' stroke-width='2.5'/%3E%3Cpath d='M186 193c5-3 12-1 14 4s-3 10-8 12c-4 1-9-2-9-7 0-4 1-7 3-9z' fill='%23D4A843'/%3E%3Cpath d='M173 246 Q196 238 196 254 Q196 238 219 246 L223 264 Q196 256 196 268 Q196 256 169 264 Z' fill='%23FFFFFF' stroke='%23154A96' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ctext x='256' y='394' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='52' fill='%23154A96'%3EINVENTARIO%3C/text%3E%3C/svg%3E">
+<style>
+/* ===================== IDENTIDAD CENIS (mismos colores de la app) ===================== */
+:root{
+  --primary:#096DC5; --on-primary:#fff; --primary-c:#D6E9FA; --on-primary-c:#053D87;
+  --secondary:#2B59A7; --sec-c:#DCE6F7; --tertiary:#053D87;
+  --bg:#F6F9FC; --surface:#fff; --surface-v:#E7EFF8; --on-surface:#101C2E; --on-surface-v:#4B5B73;
+  --outline:#8193AD; --outline-v:#D5E0EE; --error:#D93B4B; --error-c:#FFE0E3;
+  --hs:#096DC5; --he:#053D87;
+  --ok-fg:#1E8E5A; --ok-bg:#D7F5E6; --low-fg:#B7791F; --low-bg:#FFF1D6;
+  --shadow:0 2px 6px rgba(16,28,46,.08),0 8px 24px rgba(16,28,46,.06);
+}
+:root[data-theme=dark]{
+  --primary:#7EC0FF; --on-primary:#002F5F; --primary-c:#096DC5; --on-primary-c:#E3F1FD;
+  --secondary:#A8C8E0; --sec-c:#1E427E; --tertiary:#9EC2FF;
+  --bg:#0B1320; --surface:#121D2F; --surface-v:#1E2D45; --on-surface:#E8EFF7; --on-surface-v:#A6B6CC;
+  --outline:#5F728F; --outline-v:#263854; --error:#FF8A94; --error-c:#5C1620;
+  --hs:#074C8C; --he:#032859;
+  --ok-fg:#7FE3B0; --ok-bg:#14382A; --low-fg:#FFD68A; --low-bg:#4A3510;
+  --shadow:0 2px 6px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--on-surface);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:20px;transition:background .3s,color .3s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+
+/* ===================== LOGOTIPO CENIS ===================== */
+.cenis-logo-box{display:grid;place-items:center;flex:none;overflow:hidden;background:#096DC5}
+.cenis-logo-box svg,.cenis-logo-box img{width:100%;height:100%;display:block;object-fit:cover}
+
+/* ===================== PANTALLA DE ACCESO INSTITUCIONAL ===================== */
+#auth-gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:linear-gradient(135deg,var(--hs),var(--he))}
+#auth-gate .bubbles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.auth-theme{position:fixed;top:max(env(safe-area-inset-top),16px);right:16px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.auth-theme:hover{background:rgba(255,255,255,.26)}
+.auth-card{position:relative;width:100%;max-width:430px;background:var(--surface);color:var(--on-surface);border-radius:32px;padding:30px 26px;box-shadow:0 20px 50px rgba(0,0,0,.3);border:1px solid color-mix(in srgb,var(--outline-v) 70%,transparent);animation:pop .25s ease-out}
+.auth-logo{width:84px;height:84px;border-radius:22px;margin:0 auto 14px;box-shadow:0 8px 22px rgba(9,109,197,.32)}
+.auth-card h1{text-align:center;font-size:24px;line-height:30px;font-weight:700}
+.auth-card .sub{text-align:center;color:var(--on-surface-v);margin-top:4px}
+.domain-pill{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px auto 20px;width:fit-content;background:var(--primary-c);color:var(--on-primary-c);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600}
+:root[data-theme=dark] .domain-pill{color:#fff}
+.auth-err{display:flex;align-items:flex-start;gap:10px;background:var(--error-c);color:var(--error);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:13px;line-height:18px;font-weight:500}
+.auth-err svg{flex:none;margin-top:1px}
+.auth-ok{background:var(--ok-bg);color:var(--ok-fg)}
+.btn-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:52px;border-radius:999px;background:var(--surface);color:var(--on-surface);border:1.5px solid var(--outline-v);font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(16,28,46,.06);transition:background .2s,border-color .2s,transform .1s}
+.btn-google:hover{background:var(--surface-v);border-color:var(--primary)}
+.btn-google:active{transform:scale(.98)}
+.btn-google:disabled{opacity:.6;cursor:not-allowed}
+.auth-div{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--on-surface-v);font-size:12px}
+.auth-div::before,.auth-div::after{content:"";flex:1;height:1px;background:var(--outline-v)}
+.auth-links{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;font-size:12px}
+.auth-links button{color:var(--primary);font-weight:600;padding:4px}
+.auth-links button:hover{text-decoration:underline}
+
+/* ===================== LAYOUT ===================== */
+.app{display:grid;grid-template-columns:1fr;min-height:100vh}
+.side{display:none}
+main{min-width:0;padding-bottom:120px}
+.content{max-width:1240px;margin:0 auto;padding:16px}
+@media(min-width:900px){
+  .app{grid-template-columns:250px 1fr}
+  .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;padding:22px 16px;background:var(--surface);border-right:1px solid var(--outline-v)}
+  main{padding-bottom:40px}
+  .bottom{display:none!important}
+  .content{padding:22px 28px}
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 22px}
+.logo{width:52px;height:52px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.side .logo{box-shadow:0 4px 12px rgba(9,109,197,.24)}
+.brand b{font-size:18px;line-height:22px}
+.brand small{display:block;color:var(--on-surface-v);font-size:12px}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border-radius:999px;font-weight:600;color:var(--on-surface-v);transition:background .25s,color .25s}
+.navbtn:hover{background:var(--surface-v)}
+.navbtn.on{background:var(--primary);color:var(--on-primary)}
+.navbtn .bdg,.bottom .bdg{margin-left:auto;background:var(--error);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.side .foot{margin-top:auto;font-size:12px;color:var(--on-surface-v);padding:8px 12px;line-height:17px}
+kbd{background:var(--surface-v);border:1px solid var(--outline-v);border-bottom-width:2px;border-radius:6px;padding:0 6px;font:inherit;font-size:11px}
+
+/* ===================== ENCABEZADO ===================== */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--hs),var(--he));border-radius:0 0 36px 36px;padding:max(env(safe-area-inset-top),14px) 20px 22px}
+.hero>*{position:relative}
+.hero .bubbles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bubbles g{animation:drift 9s ease-in-out infinite alternate}
+.bubbles g.b{animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(0,-8px)}to{transform:translate(-6px,10px)}}
+.hero-in{max-width:1240px;margin:0 auto}
+@media(min-width:900px){.hero{padding:26px 36px 26px}}
+.hrow{display:flex;align-items:center;gap:12px}
+.hrow .logo{display:grid}
+@media(min-width:900px){.hrow .logo{display:none}}
+.ht{flex:1;min-width:0}
+.ht h1{font-size:24px;line-height:30px;letter-spacing:-.2px;font-weight:700}
+.ht p{color:rgba(255,255,255,.8)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;color:#fff}
+.pill.click{cursor:pointer}.pill.click:hover{background:rgba(255,255,255,.26)}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff}
+.dot.blink{animation:blink .7s infinite alternate}
+@keyframes blink{from{opacity:.25}to{opacity:1}}
+.menuwrap{position:relative}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ibtn:hover{background:rgba(255,255,255,.18)}
+.pop{position:absolute;right:0;top:48px;z-index:30;min-width:270px;background:var(--surface);color:var(--on-surface);border-radius:20px;box-shadow:var(--shadow),0 0 0 1px var(--outline-v);padding:8px;transform-origin:top right;animation:pop .16s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.pop .user-info{padding:10px 12px 8px}
+.pop .user-info b{display:block;font-size:14px;line-height:18px}
+.pop .user-info small{display:block;color:var(--on-surface-v);font-size:11px;word-break:break-all}
+.pop button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:12px}
+.pop button:hover{background:var(--surface-v)}
+.pop button.danger{color:var(--error)}
+.pop hr{border:0;border-top:1px solid var(--outline-v);margin:6px 4px}
+.pop .ck{margin-left:auto;color:var(--primary)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:560px}
+.stat{position:relative;overflow:hidden;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:30px;font-weight:700}
+.stat small{font-size:11px;color:rgba(255,255,255,.78)}
+.stat svg{position:absolute;right:-6px;top:-6px;opacity:.2}
+
+/* ===================== BARRAS DE HERRAMIENTAS ===================== */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:220px;max-width:560px}
+.search input{width:100%;height:56px;border-radius:28px;border:1px solid var(--outline-v);background:var(--surface);padding:0 48px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border:2px solid var(--primary);padding:0 47px}
+.search .si{position:absolute;left:16px;top:16px;color:var(--on-surface-v)}
+.search input:focus~.si{color:var(--primary)}
+.search .cl{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;display:none;place-items:center;color:var(--on-surface-v)}
+.search .cl.show{display:grid}
+.search .cl:hover{background:var(--surface-v)}
+.sel{height:56px;border-radius:28px;border:0;background:var(--sec-c);color:var(--on-primary-c);font-weight:600;padding:0 20px;appearance:none;cursor:pointer}
+:root[data-theme=dark] .sel{color:var(--on-surface)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{--c:var(--primary);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid var(--outline-v);border-radius:999px;padding:7px 14px 7px 10px;font-weight:600;color:var(--on-surface-v);background:transparent;transition:all .2s}
+.chip svg{color:var(--c)}
+.chip:hover{background:var(--surface-v)}
+.chip.on{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c);color:var(--c)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border-radius:999px;padding:10px 18px;font-weight:600;transition:filter .2s,transform .1s;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn:disabled{background:color-mix(in srgb,var(--on-surface) 12%,transparent);color:color-mix(in srgb,var(--on-surface) 38%,transparent);cursor:not-allowed;filter:none}
+.btn.tonal{background:var(--sec-c);color:var(--on-primary-c)}
+:root[data-theme=dark] .btn.tonal{color:var(--on-surface)}
+.btn.danger{background:var(--error);color:#fff}
+.btn.text{background:none;color:var(--primary)}
+.btn.text:hover{background:var(--surface-v)}
+
+/* ===================== TARJETAS ===================== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding-top:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.card{--c:var(--primary);position:relative;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--outline-v) 70%,transparent);border-radius:26px;box-shadow:var(--shadow);padding:16px 14px 16px 22px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px)}
+.card.enter{animation:up .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.card .stripe{position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 40%,transparent))}
+.card .water{position:absolute;right:-30px;top:-24px;color:var(--c);opacity:.08;pointer-events:none}
+.card .water svg{width:150px;height:150px}
+.row{display:flex;align-items:center;gap:12px}
+.top{align-items:flex-start}
+.tile{width:52px;height:52px;border-radius:17px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,transparent));color:#fff}
+:root[data-theme=dark] .tile{color:#0B1320}
+.info{flex:1;min-width:0}
+.info h3{font-size:16px;line-height:22px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info p{color:var(--on-surface-v);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--on-surface-v);flex:none}
+.ib:hover{background:var(--surface-v)}.ib.danger{color:var(--error)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;margin-top:6px}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--ok-bg);color:var(--ok-fg)}.b-low{background:var(--low-bg);color:var(--low-fg)}.b-out{background:var(--error-c);color:var(--error)}
+.note-tag{display:flex;align-items:flex-start;gap:6px;margin-top:10px;padding:7px 11px;border-radius:12px;background:var(--surface-v);color:var(--on-surface-v);font-size:12px;line-height:17px}
+.note-tag svg{flex:none;margin-top:1px;color:var(--primary)}
+.bottomrow{margin-top:14px}
+.ring{position:relative;width:68px;height:68px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{stroke:var(--surface-v)}
+.ring .v{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:700}
+.txt{flex:1;min-width:0}
+.txt strong{display:block;font-size:16px;font-weight:600}
+.txt small{color:var(--on-surface-v);font-size:12px}
+.avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 65%,transparent))}
+:root[data-theme=dark] .avatar{color:#0B1320}
+.meta{display:flex;align-items:center;gap:4px;color:var(--on-surface-v)}
+.item-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--primary-c) 55%,transparent);color:var(--on-primary-c);border-radius:14px;padding:8px 12px;font-weight:600}
+:root[data-theme=dark] .item{color:var(--on-primary-c)}
+.partial-pill{display:inline-flex;align-items:center;gap:5px;background:var(--low-bg);color:var(--low-fg);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
+.when-group{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.when{display:inline-flex;align-items:center;gap:6px;background:var(--surface-v);color:var(--on-surface-v);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:500}
+.late .when.due{background:var(--error-c);color:var(--error);font-weight:600}
+.card.late{--c:var(--error)}.card.done{--c:var(--ok-fg)}
+.alert{display:flex;align-items:center;gap:12px;background:var(--error-c);color:var(--error);border-radius:22px;padding:12px 16px;margin-top:12px;grid-column:1/-1}
+.alert .ic{width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--error) 16%,transparent);display:grid;place-items:center;flex:none}
+.alert b{display:block;font-size:16px;font-weight:600}.alert span{color:var(--on-surface-v)}
+
+/* ===================== HISTORIAL (línea de tiempo) ===================== */
+.timeline{max-width:780px;margin:14px auto 0}
+.day{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.day b{background:var(--primary);color:var(--on-primary);border-radius:999px;padding:6px 14px;font-size:14px}
+.day span{font-size:12px;color:var(--on-surface-v)}
+.ev{--c:var(--primary);display:flex;gap:12px;position:relative}
+.ev:not(.last)::before{content:"";position:absolute;left:19px;top:44px;bottom:0;width:2px;border-radius:2px;background:var(--outline-v)}
+.ev .dot2{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.ev .box{flex:1;min-width:0;margin-bottom:12px;padding:12px 14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:20px}
+.ev .h{display:flex;justify-content:space-between;gap:8px}
+.ev .h b{color:var(--c);font-weight:600}.ev .h span{color:var(--on-surface-v);font-size:12px}
+.ev h3{font-size:16px;font-weight:600;line-height:22px}
+.ev p{color:var(--on-surface-v);word-break:break-word}
+.ev .who{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:11px;color:var(--on-surface-v)}
+
+/* ===================== ESTADO VACÍO ===================== */
+.empty{grid-column:1/-1;text-align:center;padding:30px 24px}
+.empty .art{position:relative;width:170px;height:170px;margin:0 auto 12px;display:grid;place-items:center}
+.empty .art::before,.empty .art::after{content:"";position:absolute;inset:25px;border:2px solid var(--primary);border-radius:50%;opacity:0;animation:wave 2.6s linear infinite}
+.empty .art::after{animation-delay:1.3s}
+@keyframes wave{from{transform:scale(1);opacity:.3}to{transform:scale(1.45);opacity:0}}
+.empty .box{width:100px;height:100px;border-radius:34px;display:grid;place-items:center;color:var(--on-primary-c);background:linear-gradient(135deg,var(--primary-c),var(--sec-c));border:1px solid color-mix(in srgb,var(--primary) 25%,transparent);animation:float 2s ease-in-out infinite alternate}
+:root[data-theme=dark] .empty .box{color:#fff}
+@keyframes float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.empty h2{font-size:20px;line-height:26px}
+.empty p{color:var(--on-surface-v);max-width:420px;margin:6px auto 0}
+
+/* ===================== NAV INFERIOR FLOTANTE, FAB, MODAL, TOAST ===================== */
+.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),10px);width:min(460px,calc(100% - 40px));z-index:20;display:flex;justify-content:space-evenly;padding:6px;background:var(--surface);border:1px solid var(--outline-v);border-radius:32px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.bottom button{position:relative;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;color:var(--on-surface-v);font-weight:600;transition:background .25s,color .25s}
+.bottom button span.l{display:none}
+.bottom button.on{background:var(--primary);color:var(--on-primary);padding:12px 18px}
+.bottom button.on span.l{display:inline;animation:fadein .25s}
+.bottom .bdg{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:18px;font-size:10px}
+.bottom button.on .bdg{right:-4px;top:-2px}
+@keyframes fadein{from{opacity:0}}
+.fab{position:fixed;right:20px;bottom:96px;z-index:15;display:flex;align-items:center;gap:8px;background:var(--primary);color:var(--on-primary);border-radius:28px;height:56px;padding:0 22px;font-weight:600;box-shadow:0 8px 22px rgba(9,109,197,.4);transition:transform .15s}
+.fab:hover{transform:translateY(-2px)}
+@media(min-width:900px){.fab{bottom:28px;right:32px}}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,30,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s;backdrop-filter:blur(3px)}
+.modal.on{opacity:1}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:24px;transform:translateY(40px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.modal.on .sheet{transform:none}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:28px}}
+.sheet .big{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;margin:0 auto 12px;color:var(--on-primary);background:linear-gradient(135deg,var(--primary),var(--secondary))}
+.sheet h2{text-align:center;font-size:22px;line-height:28px;font-weight:600;margin-bottom:6px}
+.sheet .sub{text-align:center;color:var(--on-surface-v);margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--on-surface-v);margin:0 0 4px 4px}
+.field input,.field textarea{width:100%;height:52px;border-radius:18px;border:1px solid var(--outline);background:transparent;padding:0 16px;outline:none;font-size:15px}
+.field textarea{height:76px;padding:12px 16px;resize:vertical;line-height:20px}
+.field input:focus,.field textarea:focus{border:2px solid var(--primary);padding:0 15px}
+.field textarea:focus{padding:11px 15px}
+.field.bad input,.field.bad textarea{border-color:var(--error)}
+.field .err{display:none;color:var(--error);font-size:12px;margin:4px 0 0 4px}
+.field.bad .err{display:block}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.sugg .chip{padding:5px 12px;font-size:12px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;background:#1d2b42;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:up .3s both;max-width:calc(100% - 32px)}
+.toast button{color:#7EC0FF;font-weight:700}
+@media(min-width:900px){.toast{bottom:28px}}
+
+/* ===================== SPLASH ===================== */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--hs),var(--he));transition:opacity .5s,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .in{text-align:center;animation:pop2 .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop2{from{transform:scale(.6);opacity:0}}
+#splash .lg{position:relative;width:124px;height:124px;margin:0 auto 20px;border-radius:30px;display:grid;place-items:center;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+#splash .lg-inner{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#096DC5}
+#splash .lg::before,#splash .lg::after{content:"";position:absolute;inset:-14px;border:2px solid rgba(255,255,255,.4);border-radius:42px;animation:wave 2.2s linear infinite;pointer-events:none}
+#splash .lg::after{animation-delay:1.1s}
+#splash h1{font-size:26px;letter-spacing:-.2px}
+#splash p{color:rgba(255,255,255,.78);margin-top:6px}
+#splash .bar{width:120px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:34px auto 0;overflow:hidden}
+#splash .bar i{display:block;height:100%;width:40%;background:#fff;border-radius:4px;animation:slide 1s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+/* ===================== IMPRESIÓN ===================== */
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block;color:#000;background:#fff;padding:20px;font-family:Arial,sans-serif}
+  #print h1{font-size:20px;margin-bottom:4px}#print p{margin-bottom:12px;color:#444}
+  #print table{width:100%;border-collapse:collapse;font-size:12px}
+  #print th,#print td{border:1px solid #999;padding:6px 8px;text-align:left}#print th{background:#e8eef6}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="in">
+  <div class="lg"><div class="lg-inner cenis-logo-box" data-cenis-logo></div></div>
+  <h1>Inventario Cenis</h1><p>Préstamo de material para estudiantes</p>
+  <div class="bar"><i></i></div>
+</div></div>
+
+<!-- ===================== PUERTA DE AUTENTICACIÓN INSTITUCIONAL ===================== -->
+<section id="auth-gate" hidden aria-label="Inicio de sesión institucional">
+  <svg class="bubbles" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g><circle cx="410" cy="5" r="170" fill="#fff" opacity=".10"/><circle cx="410" cy="5" r="120" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/></g>
+    <g class="b"><circle cx="290" cy="230" r="110" fill="#fff" opacity=".07"/><circle cx="24" cy="222" r="60" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/></g>
+  </svg>
+  <button class="auth-theme" id="auth-theme-btn" data-a="ciclo-tema" aria-label="Cambiar tema"></button>
+  <div class="auth-card">
+    <div class="auth-logo cenis-logo-box" data-cenis-logo></div>
+    <h1>Inventario Cenis</h1>
+    <p class="sub">Control de préstamos y laboratorio</p>
+    <div class="domain-pill"><span data-i="shield" data-s="15"></span>Acceso exclusivo @cenisdecolombia.edu.co</div>
+
+    <div id="auth-msg"></div>
+
+    <button type="button" class="btn-google" id="btn-google">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      <span>Continuar con Google Institucional</span>
+    </button>
+
+    <div class="auth-div">o con correo institucional</div>
+
+    <form id="auth-form" novalidate>
+      <div class="field" id="af-nombre-wrap" hidden>
+        <label for="af-nombre">Nombre completo</label>
+        <input id="af-nombre" type="text" placeholder="Ej. Laura Gómez" autocomplete="name">
+        <div class="err">Escribe tu nombre completo</div>
+      </div>
+      <div class="field" data-f="af-email">
+        <label for="af-email">Correo institucional</label>
+        <input id="af-email" type="email" placeholder="usuario@cenisdecolombia.edu.co" autocomplete="email">
+        <div class="err">Usa tu correo @cenisdecolombia.edu.co</div>
+      </div>
+      <div class="field" data-f="af-pass">
+        <label for="af-pass">Contraseña</label>
+        <input id="af-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+        <div class="err">Ingresa una contraseña de al menos 6 caracteres</div>
+      </div>
+      <button type="submit" class="btn" id="auth-submit" style="width:100%;height:50px;margin-top:6px">Iniciar sesión</button>
+    </form>
+
+    <div class="auth-links">
+      <button type="button" id="auth-toggle-mode">¿Primera vez? Crear cuenta</button>
+      <button type="button" id="auth-reset">Olvidé mi contraseña</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APLICACIÓN PRINCIPAL (solo accesible tras auth institucional) ===================== -->
+<div class="app" id="app-shell" hidden>
+  <aside class="side">
+    <div class="brand"><div class="logo cenis-logo-box" data-cenis-logo></div><div><b>Inventario Cenis</b><small>Laboratorio · Web</small></div></div>
+    <div id="side-nav"></div>
+    <div class="foot">Atajos: <kbd>/</kbd> buscar · <kbd>N</kbd> nuevo artículo · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pestañas</div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <svg class="bubbles" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g><circle cx="410" cy="5" r="170" fill="#fff" opacity=".10"/><circle cx="410" cy="5" r="120" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/></g>
+        <g class="b"><circle cx="290" cy="230" r="110" fill="#fff" opacity=".07"/><circle cx="24" cy="222" r="60" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/></g>
+        <g id="dots" fill="#fff" fill-opacity=".16"></g>
+      </svg>
+      <div class="hero-in">
+        <div class="hrow">
+          <div class="logo cenis-logo-box" data-cenis-logo></div>
+          <div class="ht"><h1 id="h-t"></h1><p id="h-s"></p></div>
+          <div class="menuwrap"><button class="ibtn" data-a="menu" aria-label="Más opciones" data-i="more" data-s="24"></button><div id="menu"></div></div>
+        </div>
+        <div class="chips"><span class="pill" id="h-sync"></span><button class="pill click" id="h-user" data-a="menu" title="Cuenta institucional"></button></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- INVENTARIO -->
+      <section id="v-inv">
+        <div class="toolbar">
+          <div class="search">
+            <input id="q-inv" type="search" placeholder="Buscar artículo o escanear código (Enter)" autocomplete="off">
+            <span class="si" data-i="search"></span>
+            <button class="cl" data-a="limpiar" data-t="q-inv" data-i="close" data-s="20" aria-label="Limpiar"></button>
+          </div>
+          <select class="sel" id="orden" aria-label="Ordenar">
+            <option value="NOMBRE">Nombre (A-Z)</option><option value="DISPONIBLES">Más disponibles</option>
+            <option value="PRESTADOS">Más prestados</option><option value="RECIENTES">Más recientes</option>
+          </select>
+          <span class="spacer"></span>
+          <button class="btn tonal" data-a="exp-inv"><span data-i="download" data-s="18"></span>Exportar</button>
+        </div>
+        <div class="filters" id="cats"></div>
+        <div class="grid" id="l-inv"></div>
+      </section>
+
+      <!-- PRÉSTAMOS -->
+      <section id="v-pre" hidden>
+        <div class="toolbar">
+          <div class="search">
+            <input id="q-pre" type="search" placeholder="Buscar estudiante, curso o artículo" autocomplete="off">
+            <span class="si" data-i="search"></span>
+            <button class="cl" data-a="limpiar" data-t="q-pre" data-i="close" data-s="20" aria-label="Limpiar"></button>
+          </div>
+          <span class="spacer"></span>
+          <button class="btn tonal" data-a="imprimir"><span data-i="print" data-s="18"></span>Imprimir pendientes</button>
+          <button class="btn tonal" data-a="exp-pre"><span data-i="download" data-s="18"></span>Exportar</button>
+        </div>
+        <div class="filters" id="f-pre"></div>
+        <div class="grid" id="l-pre"></div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section id="v-his" hidden>
+        <div class="toolbar">
+          <div class="search">
+            <input id="q-his" type="search" placeholder="Buscar en historial por artículo, estudiante o responsable" autocomplete="off">
+            <span class="si" data-i="search"></span>
+            <button class="cl" data-a="limpiar" data-t="q-his" data-i="close" data-s="20" aria-label="Limpiar"></button>
+          </div>
+        </div>
+        <div class="filters" id="f-his"></div>
+        <div class="timeline" id="l-his"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="bottom" id="bottom" aria-label="Navegación" hidden></nav>
+<button class="fab" id="fab" data-a="nuevo" hidden><span data-i="add"></span>Añadir</button>
+<div id="modal"></div>
+<div id="print"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged,
+  signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  initializeFirestore, getFirestore, persistentLocalCache, persistentMultipleTabManager,
+  collection, doc, onSnapshot, query, orderBy, limit, runTransaction,
+  serverTimestamp, Timestamp, deleteField
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* =====================================================================
+   LOGOTIPO OFICIAL INVENTARIO CENIS
+   Si guardas tu imagen como "logo.png" junto a index.html y deseas usarla
+   en lugar del vector incrustado, escribe su ruta aquí (ej. "logo.png"):
+   ===================================================================== */
+const LOGO_ARCHIVO = "";
+
+const LOGO_CENIS_SVG = `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Inventario Cenis">
+  <rect width="512" height="512" fill="#096DC5"/>
+  <rect x="64" y="92" width="384" height="328" rx="32" fill="#FFFFFF"/>
+  <!-- Letra C con sombra y caja isométrica -->
+  <g transform="translate(8 6)">
+    <path d="M390 156 A86 86 0 1 0 390 264 L358 238 A45 45 0 1 1 358 182 Z" fill="#B8C0CC"/>
+    <path d="M398 148 A86 86 0 1 0 398 256 L366 230 A45 45 0 1 1 366 174 Z" fill="#154A96"/>
+    <polygon points="340,174 368,190 340,206 312,190" fill="#154A96"/>
+    <polygon points="312,193 338,208 338,238 312,223" fill="#154A96"/>
+    <polygon points="368,193 342,208 342,238 368,223" fill="#154A96"/>
+    <line x1="326" y1="182" x2="354" y2="198" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="355" y1="201" x2="355" y2="213" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+  <!-- Triángulo institucional Cenis -->
+  <polygon points="196,112 94,292 298,292" fill="#FFFFFF" stroke="#154A96" stroke-width="16" stroke-linejoin="round"/>
+  <polygon points="196,152 128,270 264,270" fill="#F2F7FD" stroke="#154A96" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Textos del triángulo -->
+  <text transform="translate(141 200) rotate(-60.5)" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="14" letter-spacing=".4" fill="#111827">CREATIVIDAD</text>
+  <text transform="translate(251 200) rotate(60.5)" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="12.5" letter-spacing=".2" fill="#111827">PROFESIONALISMO</text>
+  <text x="196" y="286" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="13.5" letter-spacing=".4" fill="#111827">COMPETITIVIDAD</text>
+  <!-- Globo terráqueo -->
+  <circle cx="196" cy="205" r="22" fill="#1B75D0" stroke="#154A96" stroke-width="2.5"/>
+  <path d="M185 192c5-3 12-1 14 4s-3 10-8 12c-4 1-9-2-9-7 0-4 1-7 3-9z" fill="#D4A843"/>
+  <path d="M202 204c4-2 9 1 10 5s-2 9-6 10c-3 1-7-2-7-6 0-4 1-7 3-9z" fill="#4CA66B"/>
+  <path d="M196 180 A26 26 0 0 1 218 220" fill="none" stroke="#B78628" stroke-width="2.5"/>
+  <line x1="196" y1="227" x2="196" y2="234" stroke="#B78628" stroke-width="3"/>
+  <line x1="186" y1="234" x2="206" y2="234" stroke="#B78628" stroke-width="3" stroke-linecap="round"/>
+  <!-- Libro abierto -->
+  <path d="M172 245 Q196 237 196 253 Q196 237 220 245 L224 264 Q196 256 196 268 Q196 256 168 264 Z" fill="#FFFFFF" stroke="#154A96" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="196" y1="252" x2="196" y2="267" stroke="#154A96" stroke-width="2.5"/>
+  <!-- Texto INVENTARIO -->
+  <text x="256" y="394" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="51" letter-spacing="1" fill="#154A96">INVENTARIO</text>
+</svg>`;
+
+function pintarLogos() {
+  $$("[data-cenis-logo]").forEach(el => {
+    if (LOGO_ARCHIVO) {
+      const img = document.createElement("img");
+      img.src = LOGO_ARCHIVO;
+      img.alt = "Logo Inventario Cenis";
+      img.onerror = () => { el.innerHTML = LOGO_CENIS_SVG; };
+      el.innerHTML = "";
+      el.appendChild(img);
+    } else {
+      el.innerHTML = LOGO_CENIS_SVG;
+    }
+  });
+}
+
+/* =====================================================================
+   CONFIGURACIÓN DE FIREBASE  (mismo proyecto que la app Android)
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCS5jZsrAgRO1HtY1Rq3zW07qkBU4x8-o8",
+  authDomain: "inventario-cenis.firebaseapp.com",
+  projectId: "inventario-cenis",
+  storageBucket: "inventario-cenis.firebasestorage.app",
+  messagingSenderId: "962194504058"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+auth.languageCode = "es";
+
+let db;
+try {
+  db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch (e) { db = getFirestore(app); }
+
+/* ===================== UTILIDADES ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const fechaCorta = d => d ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : "—";
+const hora = d => d ? `${pad(d.getHours())}:${pad(d.getMinutes())}` : "—";
+const fechaHora = d => d ? `${fechaCorta(d)} ${hora(d)}` : "—";
+const toDate = v => (v && typeof v.toDate === "function") ? v.toDate() : null;
+const disponibles = p => Math.max((p.cantidad || 0) - (p.prestados || 0), 0);
+const DIAS_ATRASO_DEFECTO = 7;
+
+const toInputDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function sumarDias(dias) {
+  const d = new Date();
+  d.setDate(d.getDate() + dias);
+  return d;
+}
+function parseFechaLocalFinDia(yyyy_mm_dd) {
+  if (!yyyy_mm_dd) return null;
+  const [y, m, d] = yyyy_mm_dd.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return new Date(y, m - 1, d, 23, 59, 59, 999);
+}
+function obtenerFechaLimite(pr) {
+  if (pr.fechaLimite instanceof Date) return pr.fechaLimite;
+  if (pr.fecha instanceof Date) return new Date(pr.fecha.getTime() + DIAS_ATRASO_DEFECTO * 86400000);
+  return null;
+}
+function estaAtrasado(pr) {
+  if (pr.devuelto) return false;
+  const lim = obtenerFechaLimite(pr);
+  return lim ? Date.now() > lim.getTime() : false;
+}
+function diasRestantes(pr) {
+  const lim = obtenerFechaLimite(pr);
+  if (!lim) return 0;
+  const hoyInicio = new Date(); hoyInicio.setHours(0, 0, 0, 0);
+  const limInicio = new Date(lim); limInicio.setHours(0, 0, 0, 0);
+  return Math.round((limInicio.getTime() - hoyInicio.getTime()) / 86400000);
+}
+
+/* ===================== VALIDACIÓN INSTITUCIONAL ===================== */
+const esCorreoInstitucional = email => /^[^@\s]+@cenisdecolombia\.edu\.co$/i.test((email || "").trim());
+
+function formatearNombreDesdeCorreo(email) {
+  const local = (email || "").split("@")[0] || "Usuario";
+  return local
+    .replace(/[._-]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+}
+
+/* ===================== ICONOS ===================== */
+const P = (d) => `<path d="${d}"/>`;
+const ICONOS = {
+  box: P("M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z"),
+  swap: P("M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"),
+  history: P("M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"),
+  search: P("M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"),
+  add: P("M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"),
+  close: P("M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"),
+  edit: P("M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"),
+  del: P("M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"),
+  more: P("M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"),
+  check: P("M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"),
+  person: P("M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"),
+  replay: P("M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"),
+  clock: P("M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"),
+  warn: P("M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"),
+  okc: P("M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"),
+  school: P("M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"),
+  download: P("M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"),
+  print: P("M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"),
+  dark: P("M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"),
+  light: P("M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"),
+  auto: P("M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h6v2H8v2h8v-2h-2v-2h6c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"),
+  apps: P("M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"),
+  chip: P("M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"),
+  pc: P("M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h6v2H8v2h8v-2h-2v-2h6c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"),
+  tool: P("M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"),
+  book: P("M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"),
+  note: P("M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"),
+  cal: P("M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"),
+  shield: P("M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"),
+  logout: P("M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"),
+  cable: `<path d="M5 8v3a3 3 0 003 3h8a3 3 0 013 3v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="3" width="4" height="5" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/>`,
+  ball: `<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7l3.8 2.8-1.5 4.4H9.7L8.2 9.8z"/>`
+};
+const ico = (n, s = 24) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="currentColor" aria-hidden="true">${ICONOS[n] || ICONOS.box}</svg>`;
+function iconoCat(c = "") {
+  c = c.toLowerCase();
+  if (c.includes("cable")) return "cable";
+  if (c.includes("computa")) return "pc";
+  if (c.includes("deporte")) return "ball";
+  if (c.includes("electr")) return "chip";
+  if (c.includes("herramient")) return "tool";
+  if (c.includes("libro")) return "book";
+  return "box";
+}
+function pintarIconos(raiz = document) {
+  $$("[data-i]", raiz).forEach(el => { if (!el.dataset.done) { el.innerHTML = ico(el.dataset.i, +(el.dataset.s || 24)); el.dataset.done = 1; } });
+}
+
+/* ===================== COLORES POR CATEGORÍA ===================== */
+const PALETA = ["#096DC5", "#0E9AA7", "#1E8E5A", "#5B5FC7", "#B7791F", "#2B59A7"];
+let oscuro = false;
+const hash = s => { let h = 0; for (const ch of s) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0; return h & 0x7fffffff; };
+function aclarar(hex, t) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (255 - v) * t));
+  return "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
+}
+function colorBase(i) { return oscuro ? aclarar(PALETA[i], .35) : PALETA[i]; }
+function colorCat(cat = "") {
+  const c = cat.toLowerCase().trim();
+  let i;
+  if (c.includes("cable")) i = 0; else if (c.includes("computa")) i = 3; else if (c.includes("deporte")) i = 2;
+  else if (c.includes("electr")) i = 1; else if (c.includes("herramient")) i = 4;
+  else i = c ? hash(c) % PALETA.length : 0;
+  return colorBase(i);
+}
+const colorTexto = t => colorBase(t.trim() ? hash(t.trim().toLowerCase()) % PALETA.length : 0);
+
+/* ===================== ESTADO ===================== */
+let productos = [], prestamos = [], movimientos = [];
+let sync = "CONECTANDO";
+let usuarioActual = null;
+let unsubs = [];
+let modo = localStorage.getItem("tema") || "SISTEMA";
+let tab = 0;
+let authRegistrando = false;
+const filtro = { qInv: "", cat: null, orden: "NOMBRE", qPre: "", devueltos: false, qHis: "", tipoHis: null };
+const vistos = { inv: false, pre: false };
+
+/* ===================== TEMA ===================== */
+const mq = matchMedia("(prefers-color-scheme: dark)");
+function aplicarTema() {
+  oscuro = modo === "OSCURO" || (modo === "SISTEMA" && mq.matches);
+  document.documentElement.dataset.theme = oscuro ? "dark" : "light";
+  $('meta[name=theme-color]').content = oscuro ? "#074C8C" : "#096DC5";
+  const btn = $("#auth-theme-btn");
+  if (btn) btn.innerHTML = ico(oscuro ? "light" : "dark", 22);
+}
+mq.addEventListener("change", () => { aplicarTema(); if (usuarioActual) renderTodo(); });
+
+/* ===================== FIRESTORE: ESCUCHA CONTROLADA POR SESIÓN ===================== */
+const opts = { serverTimestamps: "estimate" };
+const fechas = (o, ...ks) => { ks.forEach(k => o[k] = toDate(o[k])); return o; };
+
+function detenerEscucha() {
+  unsubs.forEach(u => { try { u(); } catch (_) {} });
+  unsubs = [];
+  productos = [];
+  prestamos = [];
+  movimientos = [];
+}
+
+function iniciarEscucha() {
+  detenerEscucha();
+  if (!usuarioActual) return;
+
+  const u1 = onSnapshot(collection(db, "productos"), { includeMetadataChanges: true }, snap => {
+    productos = snap.docs.map(d => fechas({ id: d.id, ...d.data(opts) }, "creadoEn", "actualizadoEn"));
+    sync = snap.metadata.hasPendingWrites ? "PENDIENTE" : snap.metadata.fromCache ? "SIN_CONEXION" : "SINCRONIZADO";
+    renderTodo();
+  }, err => {
+    sync = "ERROR";
+    toast("No se pudo sincronizar inventario: " + (err.code === "permission-denied" ? "permisos insuficientes" : err.message));
+    renderTodo();
+  });
+
+  const u2 = onSnapshot(query(collection(db, "prestamos"), orderBy("fecha", "desc"), limit(300)), snap => {
+    prestamos = snap.docs.map(d => fechas({ id: d.id, ...d.data(opts) }, "fecha", "fechaLimite", "fechaDevolucion"));
+    renderTodo();
+  }, err => toast("No se pudieron cargar los préstamos: " + err.message));
+
+  const u3 = onSnapshot(query(collection(db, "movimientos"), orderBy("fecha", "desc"), limit(300)), snap => {
+    movimientos = snap.docs.map(d => fechas({ id: d.id, ...d.data(opts) }, "fecha"));
+    renderTodo();
+  }, err => toast("No se pudo cargar el historial: " + err.message));
+
+  unsubs = [u1, u2, u3];
+}
+
+/* ===================== AUTENTICACIÓN INSTITUCIONAL ===================== */
+function mostrarErrorAuth(texto, esOk = false) {
+  const box = $("#auth-msg");
+  if (!texto) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="auth-err ${esOk ? "auth-ok" : ""}">${ico(esOk ? "okc" : "warn", 18)}<span>${esc(texto)}</span></div>`;
+}
+
+function traducirErrorAuth(err) {
+  const c = err?.code || "";
+  if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return "Se cerró la ventana de inicio de sesión.";
+  if (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Correo o contraseña incorrectos.";
+  if (c === "auth/email-already-in-use") return "Este correo institucional ya tiene una cuenta registrada. Inicia sesión.";
+  if (c === "auth/weak-password") return "La contraseña debe tener al menos 6 caracteres.";
+  if (c === "auth/too-many-requests") return "Demasiados intentos fallidos. Espera unos minutos e inténtalo de nuevo.";
+  if (c === "auth/network-request-failed") return "Sin conexión a internet. Verifica tu red.";
+  return err?.message || "No se pudo completar la autenticación.";
+}
+
+onAuthStateChanged(auth, async user => {
+  setTimeout(() => {
+    const sp = $("#splash");
+    if (sp) { sp.classList.add("out"); setTimeout(() => sp.remove(), 550); }
+  }, 600);
+
+  if (!user) {
+    detenerEscucha();
+    usuarioActual = null;
+    $$(".modal").forEach(m => m.remove());
+    $("#app-shell").hidden = true;
+    $("#bottom").hidden = true;
+    $("#fab").hidden = true;
+    $("#auth-gate").hidden = false;
+    pintarIconos($("#auth-gate"));
+    return;
+  }
+
+  if (!esCorreoInstitucional(user.email)) {
+    const correoRechazado = user.email || "desconocido";
+    detenerEscucha();
+    usuarioActual = null;
+    try { await signOut(auth); } catch (_) {}
+    $("#app-shell").hidden = true;
+    $("#bottom").hidden = true;
+    $("#fab").hidden = true;
+    $("#auth-gate").hidden = false;
+    mostrarErrorAuth(`Acceso denegado: la cuenta «${correoRechazado}» no pertenece al dominio institucional @cenisdecolombia.edu.co.`);
+    toast("Solo se permiten cuentas @cenisdecolombia.edu.co");
+    return;
+  }
+
+  const correo = user.email.trim().toLowerCase();
+  const nombre = (user.displayName || "").trim() || formatearNombreDesdeCorreo(correo);
+  usuarioActual = {
+    uid: user.uid,
+    nombre,
+    correo,
+    firma: `${nombre} (${correo})`
+  };
+
+  mostrarErrorAuth("");
+  $("#auth-gate").hidden = true;
+  $("#app-shell").hidden = false;
+  $("#bottom").hidden = false;
+  $("#fab").hidden = tab !== 0;
+
+  vistos.inv = vistos.pre = false;
+  renderTodo();
+  iniciarEscucha();
+});
+
+$("#btn-google").addEventListener("click", async () => {
+  mostrarErrorAuth("");
+  const btn = $("#btn-google");
+  btn.disabled = true;
+  try {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ hd: "cenisdecolombia.edu.co", prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    mostrarErrorAuth(traducirErrorAuth(err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#auth-toggle-mode").addEventListener("click", () => {
+  authRegistrando = !authRegistrando;
+  mostrarErrorAuth("");
+  $("#af-nombre-wrap").hidden = !authRegistrando;
+  $("#auth-submit").textContent = authRegistrando ? "Crear cuenta institucional" : "Iniciar sesión";
+  $("#auth-toggle-mode").textContent = authRegistrando ? "Ya tengo cuenta · Iniciar sesión" : "¿Primera vez? Crear cuenta";
+  $("#af-pass").setAttribute("autocomplete", authRegistrando ? "new-password" : "current-password");
+});
+
+$("#auth-reset").addEventListener("click", async () => {
+  mostrarErrorAuth("");
+  const email = $("#af-email").value.trim().toLowerCase();
+  if (!esCorreoInstitucional(email)) {
+    marcar($("#auth-gate"), "af-email", true, "Escribe tu correo @cenisdecolombia.edu.co para enviarte el enlace");
+    return;
+  }
+  marcar($("#auth-gate"), "af-email", false);
+  try {
+    await sendPasswordResetEmail(auth, email);
+    mostrarErrorAuth(`Se envió un correo de restablecimiento de contraseña a ${email}.`, true);
+  } catch (err) {
+    mostrarErrorAuth(traducirErrorAuth(err));
+  }
+});
+
+$("#auth-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  mostrarErrorAuth("");
+  const gate = $("#auth-gate");
+  const nombre = $("#af-nombre").value.trim();
+  const email = $("#af-email").value.trim().toLowerCase();
+  const pass = $("#af-pass").value;
+
+  const malNom = authRegistrando && !nombre;
+  const malEmail = !esCorreoInstitucional(email);
+  const malPass = pass.length < 6;
+
+  $("#af-nombre-wrap").classList.toggle("bad", malNom);
+  marcar(gate, "af-email", malEmail, "Debes usar un correo terminado en @cenisdecolombia.edu.co");
+  marcar(gate, "af-pass", malPass, "La contraseña debe tener al menos 6 caracteres");
+  if (malNom || malEmail || malPass) return;
+
+  const submit = $("#auth-submit");
+  submit.disabled = true;
+  try {
+    if (authRegistrando) {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await updateProfile(cred.user, { displayName: nombre });
+      if (usuarioActual) {
+        usuarioActual.nombre = nombre;
+        usuarioActual.firma = `${nombre} (${email})`;
+        renderHero();
+      }
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (err) {
+    mostrarErrorAuth(traducirErrorAuth(err));
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+async function cerrarSesion() {
+  cerrarMenu();
+  detenerEscucha();
+  try {
+    await signOut(auth);
+    toast("Sesión cerrada correctamente");
+  } catch (err) {
+    toast("No se pudo cerrar sesión: " + err.message);
+  }
+}
+
+/* ===================== OPERACIONES CON TRANSACCIONES ATÓMICAS ===================== */
+const firmaUsuario = () => usuarioActual?.firma || "Usuario institucional";
+const mov = (tipo, producto, detalle) => ({
+  tipo,
+  producto,
+  detalle,
+  usuario: firmaUsuario(),
+  fecha: serverTimestamp()
+});
+
+async function agregarProducto(nombre, codigo, categoria, cantidad, notas = "") {
+  if (!usuarioActual) return;
+  try {
+    await runTransaction(db, async tx => {
+      const prodRef = doc(collection(db, "productos"));
+      const movRef = doc(collection(db, "movimientos"));
+      tx.set(prodRef, {
+        nombre,
+        codigo,
+        categoria,
+        cantidad,
+        prestados: 0,
+        notas,
+        registradoPor: firmaUsuario(),
+        actualizadoPor: firmaUsuario(),
+        creadoEn: serverTimestamp(),
+        actualizadoEn: serverTimestamp()
+      });
+      tx.set(movRef, mov("alta", nombre, `Total: ${cantidad}${notas ? ` · Notas: ${notas}` : ""}`));
+    });
+    toast("Artículo registrado");
+  } catch (e) {
+    toast(`No se pudo registrar el artículo: ${e.message || "error desconocido"}`);
+  }
+}
+
+async function editarProducto(p, nombre, codigo, categoria, cantidad, notas = "") {
+  if (!usuarioActual) return;
+  const v = x => x || "—", c = [];
+  if (nombre !== p.nombre) c.push(`Nombre: ${p.nombre} → ${nombre}`);
+  if (codigo !== (p.codigo || "")) c.push(`Código: ${v(p.codigo)} → ${v(codigo)}`);
+  if (categoria !== (p.categoria || "")) c.push(`Categoría: ${v(p.categoria)} → ${v(categoria)}`);
+  if (cantidad !== p.cantidad) c.push(`Total: ${p.cantidad} → ${cantidad}`);
+  if (notas !== (p.notas || "")) c.push(`Notas: ${v(p.notas)} → ${v(notas)}`);
+  if (!c.length) return;
+
+  try {
+    await runTransaction(db, async tx => {
+      const prodRef = doc(db, "productos", p.id);
+      const snap = await tx.get(prodRef);
+      if (!snap.exists()) throw new Error("El artículo ya no existe");
+      const prestadosActual = snap.data().prestados || 0;
+      if (cantidad < prestadosActual) {
+        throw new Error(`El total no puede ser menor a las ${prestadosActual} unidades prestadas`);
+      }
+      const movRef = doc(collection(db, "movimientos"));
+      tx.update(prodRef, {
+        nombre,
+        codigo,
+        categoria,
+        cantidad,
+        notas,
+        actualizadoPor: firmaUsuario(),
+        actualizadoEn: serverTimestamp()
+      });
+      tx.set(movRef, mov("edicion", nombre, c.join(" · ")));
+    });
+    toast("Cambios guardados");
+  } catch (e) {
+    toast(`No se pudieron guardar los cambios: ${e.message || "error desconocido"}`);
+  }
+}
+
+async function eliminarProducto(p) {
+  if (!usuarioActual) return;
+  try {
+    await runTransaction(db, async tx => {
+      const prodRef = doc(db, "productos", p.id);
+      const snap = await tx.get(prodRef);
+      if (!snap.exists()) throw new Error("El artículo ya fue eliminado");
+      const prestadosActual = snap.data().prestados || 0;
+      if (prestadosActual > 0) {
+        throw new Error(`No se puede eliminar: tiene ${prestadosActual} unidad(es) prestada(s)`);
+      }
+      const movRef = doc(collection(db, "movimientos"));
+      tx.delete(prodRef);
+      tx.set(movRef, mov("baja", p.nombre, "Artículo eliminado"));
+    });
+
+    toast(`«${p.nombre}» eliminado`, async () => {
+      try {
+        await runTransaction(db, async tx => {
+          const prodRef = doc(db, "productos", p.id);
+          const movRef = doc(collection(db, "movimientos"));
+          tx.set(prodRef, {
+            nombre: p.nombre,
+            codigo: p.codigo || "",
+            categoria: p.categoria || "",
+            cantidad: p.cantidad,
+            prestados: 0,
+            notas: p.notas || "",
+            registradoPor: p.registradoPor || firmaUsuario(),
+            actualizadoPor: firmaUsuario(),
+            creadoEn: p.creadoEn ? Timestamp.fromDate(p.creadoEn) : serverTimestamp(),
+            actualizadoEn: serverTimestamp()
+          });
+          tx.set(movRef, mov("alta", p.nombre, "Artículo restaurado"));
+        });
+      } catch (err) {
+        toast("No se pudo restaurar: " + err.message);
+      }
+    });
+  } catch (e) {
+    toast(e.message || "No se pudo eliminar el artículo");
+  }
+}
+
+async function prestar(p, estudiante, curso, cantidad, fechaLimiteDate, notas = "") {
+  if (!usuarioActual) return;
+  try {
+    await runTransaction(db, async tx => {
+      const prodRef = doc(db, "productos", p.id);
+      const prodSnap = await tx.get(prodRef);
+      if (!prodSnap.exists()) throw new Error("El artículo ya no existe en el inventario");
+
+      const data = prodSnap.data();
+      const total = data.cantidad || 0;
+      const prestadosActual = data.prestados || 0;
+      const dispActual = Math.max(total - prestadosActual, 0);
+
+      if (cantidad < 1 || cantidad > dispActual) {
+        throw new Error(`Stock insuficiente en tiempo real: solo hay ${dispActual} disponible(s)`);
+      }
+
+      const prestamoRef = doc(collection(db, "prestamos"));
+      const movRef = doc(collection(db, "movimientos"));
+      const limiteTs = Timestamp.fromDate(fechaLimiteDate);
+
+      tx.set(prestamoRef, {
+        productoId: p.id,
+        producto: data.nombre || p.nombre,
+        estudiante,
+        curso,
+        cantidad,
+        prestadoPor: firmaUsuario(),
+        fecha: serverTimestamp(),
+        fechaLimite: limiteTs,
+        devuelto: false,
+        notas
+      });
+
+      tx.update(prodRef, {
+        prestados: prestadosActual + cantidad,
+        actualizadoPor: firmaUsuario(),
+        actualizadoEn: serverTimestamp()
+      });
+
+      const detalleMov = `${cantidad} a ${estudiante} (${curso}) · Límite: ${fechaCorta(fechaLimiteDate)}${notas ? ` · Obs: ${notas}` : ""}`;
+      tx.set(movRef, mov("prestamo", data.nombre || p.nombre, detalleMov));
+    });
+    toast("Préstamo registrado a " + estudiante);
+  } catch (e) {
+    toast(`No se pudo registrar el préstamo: ${e.message || "error desconocido"}`);
+  }
+}
+
+async function devolver(pr, cantDevolver = pr.cantidad, notaDev = "") {
+  if (!usuarioActual || pr.devuelto) return;
+  try {
+    let fueTotal = false;
+    await runTransaction(db, async tx => {
+      const prRef = doc(db, "prestamos", pr.id);
+      const prodRef = doc(db, "productos", pr.productoId);
+
+      const prSnap = await tx.get(prRef);
+      const prodSnap = await tx.get(prodRef);
+
+      if (!prSnap.exists()) throw new Error("El registro de préstamo ya no existe");
+      const prData = prSnap.data();
+      if (prData.devuelto) throw new Error("Este préstamo ya fue marcado como devuelto");
+
+      const pendienteActual = prData.cantidad || 0;
+      if (cantDevolver < 1 || cantDevolver > pendienteActual) {
+        throw new Error(`Cantidad inválida: quedan ${pendienteActual} unidad(es) por devolver`);
+      }
+
+      const restante = pendienteActual - cantDevolver;
+      fueTotal = restante === 0;
+      const cantOriginal = prData.cantidadOriginal || pendienteActual;
+
+      if (prodSnap.exists()) {
+        const prestadosActual = prodSnap.data().prestados || 0;
+        tx.update(prodRef, {
+          prestados: Math.max(prestadosActual - cantDevolver, 0),
+          actualizadoPor: firmaUsuario(),
+          actualizadoEn: serverTimestamp()
+        });
+      }
+
+      const prevNotaDev = (prData.notasDevolucion || "").trim();
+      if (fueTotal) {
+        const notaFinal = [prevNotaDev, notaDev].filter(Boolean).join(" · ");
+        tx.update(prRef, {
+          devuelto: true,
+          cantidad: cantOriginal,
+          fechaDevolucion: serverTimestamp(),
+          devueltoPor: firmaUsuario(),
+          ...(notaFinal ? { notasDevolucion: notaFinal } : {})
+        });
+      } else {
+        const marcaParcial = `Parcial (${fechaCorta(new Date())}): -${cantDevolver}${notaDev ? ` (${notaDev})` : ""}`;
+        const notaParcial = [prevNotaDev, marcaParcial].filter(Boolean).join(" · ");
+        tx.update(prRef, {
+          devuelto: false,
+          cantidad: restante,
+          cantidadOriginal: cantOriginal,
+          notasDevolucion: notaParcial
+        });
+      }
+
+      const movRef = doc(collection(db, "movimientos"));
+      const detalleMov = fueTotal
+        ? `${cantDevolver} de ${prData.estudiante} (${prData.curso})${notaDev ? ` · Obs: ${notaDev}` : ""}`
+        : `Devolución parcial: ${cantDevolver} de ${cantOriginal} (quedan ${restante}) de ${prData.estudiante} (${prData.curso})${notaDev ? ` · Obs: ${notaDev}` : ""}`;
+      tx.set(movRef, mov("devolucion", prData.producto, detalleMov));
+    });
+
+    if (fueTotal) {
+      toast("Devolución completa registrada", async () => {
+        try {
+          await runTransaction(db, async tx => {
+            const prRef = doc(db, "prestamos", pr.id);
+            const prodRef = doc(db, "productos", pr.productoId);
+            const prSnap = await tx.get(prRef);
+            const prodSnap = await tx.get(prodRef);
+            if (!prSnap.exists()) return;
+
+            const restaurarCant = pr.cantidad;
+            if (prodSnap.exists()) {
+              const d = prodSnap.data();
+              const disp = Math.max((d.cantidad || 0) - (d.prestados || 0), 0);
+              if (restaurarCant > disp) throw new Error("Ya no hay stock suficiente para deshacer la devolución");
+              tx.update(prodRef, {
+                prestados: (d.prestados || 0) + restaurarCant,
+                actualizadoPor: firmaUsuario(),
+                actualizadoEn: serverTimestamp()
+              });
+            }
+            tx.update(prRef, {
+              devuelto: false,
+              cantidad: restaurarCant,
+              fechaDevolucion: deleteField(),
+              devueltoPor: deleteField()
+            });
+            tx.set(doc(collection(db, "movimientos")), mov("correccion", pr.producto, `Devolución deshecha: ${pr.estudiante} (${pr.curso})`));
+          });
+        } catch (err) {
+          toast("No se pudo deshacer: " + err.message);
+        }
+      });
+    } else {
+      toast(`Devolución parcial registrada (${cantDevolver} unidad(es))`);
+    }
+  } catch (e) {
+    toast(`No se pudo registrar la devolución: ${e.message || "error desconocido"}`);
+  }
+}
+
+/* ===================== EXPORTAR CSV (abre bien en Excel en español) ===================== */
+const celda = v => { v = String(v ?? ""); if (v && "=+-@".includes(v[0])) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+const fila = (...v) => v.map(celda).join(";") + "\r\n";
+function descargar(nombre, texto) {
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + texto], { type: "text/csv;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: nombre });
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Archivo descargado. Ábrelo con Excel.");
+}
+function exportarInventario() {
+  let t = fila("Artículo", "Código", "Categoría", "Total", "Prestados", "Disponibles", "Notas / Estado físico");
+  [...productos].sort((a, b) => a.nombre.toLowerCase().localeCompare(b.nombre.toLowerCase())).forEach(p =>
+    t += fila(p.nombre, p.codigo, p.categoria, p.cantidad, p.prestados, disponibles(p), p.notas || "")
+  );
+  descargar("inventario_cenis.csv", t);
+}
+function exportarPrestamos() {
+  let t = fila("Estudiante", "Curso", "Artículo", "Cantidad", "Fecha de préstamo", "Fecha límite", "Estado", "Fecha de devolución", "Observaciones préstamo", "Observaciones devolución", "Prestado por");
+  prestamos.forEach(p => {
+    const lim = obtenerFechaLimite(p);
+    t += fila(
+      p.estudiante, p.curso, p.producto, p.cantidad, fechaHora(p.fecha), fechaCorta(lim),
+      p.devuelto ? "Devuelto" : estaAtrasado(p) ? "Atrasado" : "Pendiente",
+      p.devuelto ? fechaHora(p.fechaDevolucion) : "",
+      p.notas || "", p.notasDevolucion || "", p.prestadoPor
+    );
+  });
+  descargar("prestamos_cenis.csv", t);
+}
+function imprimirPendientes() {
+  const pend = prestamos.filter(p => !p.devuelto);
+  $("#print").innerHTML = `<h1>Inventario Cenis · Préstamos pendientes</h1><p>${fechaHora(new Date())} · ${pend.length} pendiente(s) · Generado por ${esc(firmaUsuario())}</p>
+    <table><tr><th>Estudiante</th><th>Curso</th><th>Artículo</th><th>Cant.</th><th>Prestado</th><th>Límite</th><th>Notas</th><th>Firma</th></tr>
+    ${pend.map(p => `<tr><td>${esc(p.estudiante)}</td><td>${esc(p.curso)}</td><td>${esc(p.producto)}</td><td>${p.cantidad}</td><td>${fechaCorta(p.fecha)}</td><td>${fechaCorta(obtenerFechaLimite(p))}</td><td>${esc(p.notas || "")}</td><td style="width:130px"></td></tr>`).join("")}</table>`;
+  window.print();
+}
+
+/* ===================== RENDER ===================== */
+const TITULOS = ["Inventario Cenis", "Préstamos", "Historial"];
+const NAV = [["box", "Inventario"], ["swap", "Préstamos"], ["history", "Historial"]];
+const pendientes = () => prestamos.filter(p => !p.devuelto).length;
+
+function vacio(icono, titulo, mensaje) {
+  return `<div class="empty"><div class="art"><div class="box">${ico(icono, 46)}</div></div><h2>${esc(titulo)}</h2><p>${esc(mensaje)}</p></div>`;
+}
+function contar(el, a) {
+  const de = +el.dataset.v || 0; el.dataset.v = a;
+  if (de === a) { el.textContent = a; return; }
+  const t0 = performance.now();
+  (function paso(t) { const k = Math.min((t - t0) / 800, 1), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(de + (a - de) * e); if (k < 1) requestAnimationFrame(paso); })(t0);
+}
+
+function renderHero() {
+  $("#h-t").textContent = TITULOS[tab];
+  const pend = pendientes();
+  $("#h-s").textContent = tab === 0 ? "Material disponible para préstamo" : tab === 1 ? `${pend} pendiente${pend === 1 ? "" : "s"} de devolución` : "Auditoría de movimientos";
+  const S = { CONECTANDO: ["Conectando…", "#fff", 1], SINCRONIZADO: ["Sincronizado", "#7FE3B0", 0], PENDIENTE: ["Guardando…", "#FFD68A", 1], SIN_CONEXION: ["Sin conexión", "#FFD68A", 0], ERROR: ["Error de sincronización", "#FF8A94", 0] }[sync];
+  $("#h-sync").innerHTML = `<span class="dot ${S[2] ? "blink" : ""}" style="background:${S[1]}"></span>${S[0]}`;
+  $("#h-user").innerHTML = `${ico("person", 16)}<span>${esc(usuarioActual?.nombre || "Institucional")}</span>`;
+
+  const st = $("#stats");
+  if (tab !== 0) { st.innerHTML = ""; return; }
+  if (!st.children.length) {
+    st.innerHTML = [["box", "Artículos"], ["okc", "Disponibles"], ["swap", "Prestados"]].map(([i, l]) => `<div class="stat">${ico(i, 46)}<b data-v="0">0</b><small>${l}</small></div>`).join("");
+  }
+  const v = [productos.length, productos.reduce((s, p) => s + disponibles(p), 0), productos.reduce((s, p) => s + (p.prestados || 0), 0)];
+  $$("b", st).forEach((b, i) => contar(b, v[i]));
+}
+
+function renderNav() {
+  const pend = pendientes();
+  $("#side-nav").innerHTML = NAV.map(([i, l], k) => `<button class="navbtn ${tab === k ? "on" : ""}" data-a="tab" data-k="${k}">${ico(i)}<span>${l}</span>${k === 1 && pend ? `<span class="bdg">${pend}</span>` : ""}</button>`).join("");
+  $("#bottom").innerHTML = NAV.map(([i, l], k) => `<button class="${tab === k ? "on" : ""}" data-a="tab" data-k="${k}" aria-label="${l}">${ico(i)}<span class="l">${l}</span>${k === 1 && pend ? `<span class="bdg">${pend}</span>` : ""}</button>`).join("");
+}
+
+function renderInventario() {
+  const cats = [...new Map(productos.map(p => (p.categoria || "").trim()).filter(Boolean).map(c => [c.toLowerCase(), c])).values()].sort((a, b) => a.localeCompare(b));
+  const activo = filtro.cat && cats.find(c => c.toLowerCase() === filtro.cat.toLowerCase()) || null;
+  $("#cats").innerHTML = cats.length ? `<button class="chip ${!activo ? "on" : ""}" data-a="cat" data-c="" style="--c:var(--primary)">${ico("apps", 18)}Todas</button>` +
+    cats.map(c => `<button class="chip ${c === activo ? "on" : ""}" data-a="cat" data-c="${esc(c)}" style="--c:${colorCat(c)}">${ico(iconoCat(c), 18)}${esc(c)}</button>`).join("") : "";
+
+  const q = filtro.qInv.trim().toLowerCase();
+  let lista = productos.filter(p => (!activo || (p.categoria || "").toLowerCase() === activo.toLowerCase()) &&
+    (!q || p.nombre.toLowerCase().includes(q) || (p.codigo || "").toLowerCase().includes(q) || (p.categoria || "").toLowerCase().includes(q) || (p.notas || "").toLowerCase().includes(q)));
+  const ord = {
+    NOMBRE: (a, b) => a.nombre.toLowerCase().localeCompare(b.nombre.toLowerCase()),
+    DISPONIBLES: (a, b) => disponibles(b) - disponibles(a),
+    PRESTADOS: (a, b) => (b.prestados || 0) - (a.prestados || 0),
+    RECIENTES: (a, b) => (b.creadoEn?.getTime() || 0) - (a.creadoEn?.getTime() || 0)
+  }[filtro.orden];
+  lista.sort(ord);
+
+  const animar = !vistos.inv && lista.length > 0; if (lista.length) vistos.inv = true;
+  const C = 2 * Math.PI * 28;
+  const el = $("#l-inv");
+  if (!lista.length) {
+    el.innerHTML = sync === "CONECTANDO" && !productos.length ? vacio("box", "Conectando…", "Cargando el inventario.")
+      : !productos.length ? vacio("box", "Aún no hay artículos", 'Pulsa "Añadir" para registrar el primero.')
+      : vacio("search", "Sin resultados", "Prueba con otra búsqueda, código o categoría.");
+    return;
+  }
+  el.innerHTML = lista.map((p, i) => {
+    const d = disponibles(p), est = d <= 0 ? "out" : d * 4 <= p.cantidad ? "low" : "ok";
+    const col = { out: "var(--error)", low: "var(--low-fg)", ok: "var(--ok-fg)" }[est];
+    const txt = { out: "Sin disponibles", low: "Pocas disponibles", ok: "Disponible" }[est];
+    const fr = p.cantidad > 0 ? d / p.cantidad : 0, off = C * (1 - fr);
+    const det = [p.codigo, p.categoria].filter(Boolean).join(" · ");
+    const ic = iconoCat(p.categoria);
+    return `<article class="card ${animar ? "enter" : ""}" style="--c:${colorCat(p.categoria)};--i:${Math.min(i, 8)}">
+      <i class="stripe"></i><span class="water">${ico(ic, 150)}</span>
+      <div class="row top"><div class="tile">${ico(ic, 28)}</div>
+        <div class="info"><h3>${esc(p.nombre)}</h3>${det ? `<p>${esc(det)}</p>` : ""}<span class="badge b-${est}"><i></i>${txt}</span></div>
+        <button class="ib" data-a="edit" data-id="${p.id}" aria-label="Editar ${esc(p.nombre)}">${ico("edit", 20)}</button>
+        <button class="ib danger" data-a="del" data-id="${p.id}" aria-label="Eliminar ${esc(p.nombre)}">${ico("del", 20)}</button></div>
+      ${p.notas ? `<div class="note-tag">${ico("note", 15)}<span>${esc(p.notas)}</span></div>` : ""}
+      <div class="row bottomrow">
+        <div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="t" cx="34" cy="34" r="28" fill="none" stroke-width="7"/><circle class="v" cx="34" cy="34" r="28" fill="none" stroke-width="7" stroke-linecap="round" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${animar ? C : off}" data-off="${off}"/></svg><b>${d}</b></div>
+        <div class="txt"><strong>disponibles</strong><small>de ${p.cantidad} · ${p.prestados || 0} prestados</small></div>
+        <button class="btn" data-a="lend" data-id="${p.id}" ${d <= 0 ? "disabled" : ""}>${ico("swap", 18)}Prestar</button></div>
+    </article>`;
+  }).join("");
+  if (animar) requestAnimationFrame(() => requestAnimationFrame(() => $$(".ring .v", el).forEach(c => c.style.strokeDashoffset = c.dataset.off)));
+}
+
+function renderPrestamos() {
+  const pend = pendientes(), atras = prestamos.filter(p => !p.devuelto && estaAtrasado(p)).length;
+  $("#f-pre").innerHTML =
+    `<button class="chip ${!filtro.devueltos ? "on" : ""}" data-a="est" data-d="0" style="--c:var(--primary)">${ico("clock", 18)}Pendientes (${pend})</button>` +
+    `<button class="chip ${filtro.devueltos ? "on" : ""}" data-a="est" data-d="1" style="--c:var(--ok-fg)">${ico("okc", 18)}Devueltos</button>`;
+
+  const q = filtro.qPre.trim().toLowerCase();
+  const lista = prestamos.filter(p => p.devuelto === filtro.devueltos &&
+    (!q || p.estudiante.toLowerCase().includes(q) || p.curso.toLowerCase().includes(q) || p.producto.toLowerCase().includes(q) || (p.notas || "").toLowerCase().includes(q)));
+  const el = $("#l-pre");
+  let html = "";
+  if (!filtro.devueltos && atras > 0 && !q) {
+    html += `<div class="alert"><div class="ic">${ico("warn", 22)}</div><div><b>${atras === 1 ? "1 préstamo vencido" : atras + " préstamos vencidos"}</b><span>Superaron la fecha límite de devolución pactada.</span></div></div>`;
+  }
+  if (!lista.length) {
+    html += q ? vacio("search", "Sin resultados", "Prueba con otro nombre, curso o artículo.")
+      : filtro.devueltos ? vacio("swap", "Aún no hay devoluciones", "Aquí aparecerán los préstamos ya devueltos.")
+      : vacio("swap", "Nada pendiente", "Todo el material está en el laboratorio. Los préstamos nuevos se registran desde Inventario.");
+    el.innerHTML = html; return;
+  }
+  const animar = !vistos.pre; vistos.pre = true;
+  html += lista.map((p, i) => {
+    const tarde = estaAtrasado(p);
+    const lim = obtenerFechaLimite(p);
+    const dr = diasRestantes(p);
+    const txtFecha = !p.fecha ? "Registrando…" : p.devuelto
+      ? `Prestado ${fechaCorta(p.fecha)} · devuelto ${fechaCorta(p.fechaDevolucion)}`
+      : `Prestado ${fechaCorta(p.fecha)}`;
+    const txtLimite = !p.devuelto && lim
+      ? (tarde ? `Vencido (límite ${fechaCorta(lim)})` : dr === 0 ? `Vence hoy (${fechaCorta(lim)})` : `Límite: ${fechaCorta(lim)}`)
+      : "";
+    const notasCombinadas = [p.notas ? `Préstamo: ${p.notas}` : "", p.notasDevolucion ? `Devolución: ${p.notasDevolucion}` : ""].filter(Boolean).join(" · ");
+
+    return `<article class="card ${animar ? "enter" : ""} ${tarde ? "late" : p.devuelto ? "done" : ""}" style="--i:${Math.min(i, 8)}">
+      <i class="stripe"></i>
+      <div class="row"><div class="avatar" style="--c:${colorTexto(p.estudiante)}">${esc(p.estudiante.trim().charAt(0).toUpperCase())}</div>
+        <div class="info"><h3>${esc(p.estudiante)}</h3><div class="meta">${ico("school", 15)}<span>${esc(p.curso)}</span></div></div></div>
+      <div class="item-row">
+        <span class="item">${ico(iconoCat(p.producto), 18)}${esc(p.producto)} × ${p.cantidad}</span>
+        ${!p.devuelto && p.cantidadOriginal && p.cantidadOriginal > p.cantidad ? `<span class="partial-pill">Pendientes ${p.cantidad} de ${p.cantidadOriginal}</span>` : ""}
+      </div>
+      ${notasCombinadas ? `<div class="note-tag">${ico("note", 15)}<span>${esc(notasCombinadas)}</span></div>` : ""}
+      <div class="when-group">
+        <span class="when">${ico("clock", 14)}${esc(txtFecha)}</span>
+        ${txtLimite ? `<span class="when due">${ico(tarde ? "warn" : "cal", 14)}${esc(txtLimite)}</span>` : ""}
+      </div>
+      ${p.devuelto ? "" : `<div class="row" style="margin-top:12px"><span class="spacer"></span><button class="btn" data-a="ret" data-id="${p.id}">${ico("replay", 18)}Devolver</button></div>`}
+    </article>`;
+  }).join("");
+  el.innerHTML = html;
+}
+
+const ESTILOS = {
+  alta: ["Artículo registrado", "add", "var(--ok-fg)"],
+  edicion: ["Artículo editado", "edit", "var(--primary)"],
+  baja: ["Artículo eliminado", "del", "var(--error)"],
+  prestamo: ["Préstamo", "swap", "var(--tertiary)"],
+  devolucion: ["Devolución", "check", "var(--ok-fg)"],
+  correccion: ["Devolución deshecha", "replay", "var(--error)"],
+  entrada: ["Entrada", "add", "var(--ok-fg)"],
+  salida: ["Salida", "swap", "var(--tertiary)"]
+};
+const FILTROS_HIS = [
+  [null, "Todos", "apps"],
+  ["prestamo", "Préstamos", "swap"],
+  ["devolucion", "Devoluciones", "check"],
+  ["alta", "Altas", "add"],
+  ["edicion", "Ediciones", "edit"],
+  ["baja", "Bajas / Correcciones", "del"]
+];
+function etiquetaDia(f) {
+  if (!f) return "Registrando…";
+  const h = new Date(), a = new Date(); a.setDate(a.getDate() - 1);
+  const m = (x, y) => x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate();
+  return m(f, h) ? "Hoy" : m(f, a) ? "Ayer" : fechaCorta(f);
+}
+function renderHistorial() {
+  $("#f-his").innerHTML = FILTROS_HIS.map(([k, label, ic]) => {
+    const activo = filtro.tipoHis === k;
+    return `<button class="chip ${activo ? "on" : ""}" data-a="his-tipo" data-t="${k || ""}" style="--c:var(--primary)">${ico(ic, 18)}${label}</button>`;
+  }).join("");
+
+  const q = filtro.qHis.trim().toLowerCase();
+  const filtrados = movimientos.filter(m => {
+    const coincideTipo = !filtro.tipoHis
+      || (filtro.tipoHis === "baja" ? (m.tipo === "baja" || m.tipo === "correccion") : m.tipo === filtro.tipoHis);
+    if (!coincideTipo) return false;
+    if (!q) return true;
+    const etiqueta = (ESTILOS[m.tipo]?.[0] || "").toLowerCase();
+    return (m.producto || "").toLowerCase().includes(q)
+      || (m.detalle || "").toLowerCase().includes(q)
+      || (m.usuario || "").toLowerCase().includes(q)
+      || etiqueta.includes(q);
+  });
+
+  const el = $("#l-his");
+  if (!filtrados.length) {
+    el.innerHTML = movimientos.length
+      ? vacio("search", "Sin coincidencias", "No hay movimientos que coincidan con el filtro o búsqueda actual.")
+      : vacio("history", "Sin movimientos", "Aquí verás quién registró, prestó, devolvió o editó cada artículo.");
+    return;
+  }
+  const grupos = new Map();
+  filtrados.forEach(m => { const k = etiquetaDia(m.fecha); (grupos.get(k) || grupos.set(k, []).get(k)).push(m); });
+  el.innerHTML = [...grupos].map(([dia, l]) => `<div class="day"><b>${esc(dia)}</b><span>${l.length} movimiento${l.length === 1 ? "" : "s"}</span></div>` +
+    l.map((m, i) => {
+      const [t, ic, c] = ESTILOS[m.tipo] || ["Movimiento", "history", "var(--on-surface-v)"];
+      return `<div class="ev ${i === l.length - 1 ? "last" : ""}" style="--c:${c}"><div class="dot2">${ico(ic, 20)}</div>
+        <div class="box"><div class="h"><b>${t}</b><span>${hora(m.fecha)}</span></div><h3>${esc(m.producto)}</h3>${m.detalle ? `<p>${esc(m.detalle)}</p>` : ""}
+        <div class="who">${ico("person", 14)}${esc(m.usuario || "Institucional")}</div></div></div>`;
+    }).join("")).join("");
+}
+
+function renderTodo() {
+  if (!usuarioActual) return;
+  renderHero(); renderNav();
+  $("#v-inv").hidden = tab !== 0; $("#v-pre").hidden = tab !== 1; $("#v-his").hidden = tab !== 2;
+  $("#fab").hidden = tab !== 0;
+  if (tab === 0) renderInventario(); else if (tab === 1) renderPrestamos(); else renderHistorial();
+  pintarIconos();
+}
+function irA(k) {
+  if (k === tab) return;
+  tab = k; history.replaceState(null, "", "#" + ["inventario", "prestamos", "historial"][k]);
+  vistos.inv = vistos.pre = false;
+  renderTodo(); scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ===================== MENÚ ⋮ ===================== */
+function abrirMenu() {
+  const m = $("#menu");
+  if (m.innerHTML) { m.innerHTML = ""; return; }
+  const T = [["SISTEMA", "Tema del sistema", "auto"], ["CLARO", "Tema claro", "light"], ["OSCURO", "Tema oscuro", "dark"]];
+  m.innerHTML = `<div class="pop">
+    <div class="user-info"><b>${esc(usuarioActual?.nombre || "")}</b><small>${esc(usuarioActual?.correo || "")}</small></div><hr>
+    ${T.map(([k, l, i]) => `<button data-a="tema" data-k="${k}">${ico(i, 20)}${l}${modo === k ? `<span class="ck">${ico("check", 20)}</span>` : ""}</button>`).join("")}<hr>
+    <button data-a="exp-inv">${ico("download", 20)}Exportar inventario (Excel)</button>
+    <button data-a="exp-pre">${ico("download", 20)}Exportar préstamos (Excel)</button><hr>
+    <button class="danger" data-a="logout">${ico("logout", 20)}Cerrar sesión</button>
+  </div>`;
+}
+const cerrarMenu = () => { $("#menu").innerHTML = ""; };
+
+/* ===================== DIÁLOGOS ===================== */
+function modal(html, cerrable = true) {
+  const m = document.createElement("div");
+  m.className = "modal"; m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  $("#modal").appendChild(m); pintarIconos(m);
+  requestAnimationFrame(() => m.classList.add("on"));
+  const cerrar = () => { m.classList.remove("on"); setTimeout(() => m.remove(), 220); };
+  m.cerrar = cerrar; m.cerrable = cerrable;
+  m.addEventListener("mousedown", e => { if (e.target === m && cerrable) cerrar(); });
+  $$("[data-x]", m).forEach(b => b.addEventListener("click", cerrar));
+  setTimeout(() => $("input", m)?.focus(), 80);
+  return m;
+}
+const campo = (id, et, val = "", tipo = "text", err = "", extra = "") =>
+  `<div class="field" data-f="${id}"><label for="${id}">${et}</label><input id="${id}" type="${tipo}" value="${esc(val)}" autocomplete="off" ${tipo === "number" ? 'inputmode="numeric" min="1"' : ""} ${extra}><div class="err">${esc(err)}</div></div>`;
+const campoNotas = (id, et, val = "", ph = "") =>
+  `<div class="field" data-f="${id}"><label for="${id}">${et}</label><textarea id="${id}" placeholder="${esc(ph)}">${esc(val)}</textarea></div>`;
+const marcar = (m, id, mal, msg) => { const f = $(`[data-f=${id}]`, m); f.classList.toggle("bad", mal); if (msg) $(".err", f).textContent = msg; return mal; };
+
+const CATEGORIAS_BASE = ["Electrónica", "Cables", "Herramientas", "Computación", "Libros", "Deportes", "Otros"];
+
+function dlgProducto(inicial) {
+  const min = inicial?.prestados || 0;
+  const sug = [...new Map([...productos.map(p => (p.categoria || "").trim()).filter(Boolean), ...CATEGORIAS_BASE].map(c => [c.toLowerCase(), c])).values()];
+  const m = modal(`<div class="big" data-i="${inicial ? "edit" : "add"}" data-s="28"></div><h2>${inicial ? "Editar artículo" : "Nuevo artículo"}</h2>
+    <form novalidate>${campo("f-nombre", "Nombre del artículo", inicial?.nombre, "text", "Escribe un nombre")}
+    ${campo("f-codigo", "Código de barras / QR (opcional)", inicial?.codigo)}
+    ${campo("f-cat", "Categoría", inicial?.categoria)}
+    <div class="sugg">${sug.map(c => `<button type="button" class="chip" data-s="${esc(c)}" style="--c:${colorCat(c)}">${ico(iconoCat(c), 16)}${esc(c)}</button>`).join("")}</div>
+    <div style="height:12px"></div>${campo("f-cant", "Cantidad total", inicial?.cantidad ?? "", "number", "Indica una cantidad de 1 o más")}
+    ${campoNotas("f-notas", "Notas u observaciones de estado físico (opcional)", inicial?.notas || "", "Ej. Sin cargador, tecla F5 falla, incluye estuche...")}
+    <div class="actions"><button type="button" class="btn text" data-x>Cancelar</button><button class="btn">Guardar</button></div></form>`);
+  $$("[data-s]", m).forEach(b => b.addEventListener("click", () => { $("#f-cat", m).value = b.dataset.s; }));
+  $("form", m).addEventListener("submit", e => {
+    e.preventDefault();
+    const nombre = $("#f-nombre", m).value.trim(), codigo = $("#f-codigo", m).value.trim(), cat = $("#f-cat", m).value.trim();
+    const cant = parseInt($("#f-cant", m).value, 10);
+    const notas = $("#f-notas", m).value.trim();
+    const e1 = marcar(m, "f-nombre", !nombre);
+    const e2 = marcar(m, "f-cant", isNaN(cant) || cant < 1 || cant < min, cant < min ? `Hay ${min} unidad(es) prestadas; el total no puede ser menor` : "Indica una cantidad de 1 o más");
+    if (e1 || e2) return;
+    m.cerrar();
+    inicial ? editarProducto(inicial, nombre, codigo, cat, cant, notas) : agregarProducto(nombre, codigo, cat, cant, notas);
+  });
+}
+
+function obtenerEstudiantesSugeridos() {
+  const mapa = new Map();
+  prestamos.forEach(p => {
+    const est = (p.estudiante || "").trim();
+    const cur = (p.curso || "").trim();
+    if (!est) return;
+    const key = est.toLowerCase();
+    if (!mapa.has(key)) mapa.set(key, { estudiante: est, curso: cur });
+  });
+  return [...mapa.values()];
+}
+
+function dlgPrestar(p) {
+  const d = disponibles(p);
+  const estudiantesSug = obtenerEstudiantesSugeridos();
+  const cursosSug = [...new Set(estudiantesSug.map(s => s.curso).filter(Boolean))].sort();
+  const hoyStr = toInputDate(new Date());
+  const defecto7Str = toInputDate(sumarDias(7));
+
+  const m = modal(`<div class="big" data-i="swap" data-s="28"></div><h2>Prestar artículo</h2>
+    <p class="sub">${esc(p.nombre)} · ${d} disponible(s)${p.notas ? `<br><small style="color:var(--primary)">Nota: ${esc(p.notas)}</small>` : ""}</p>
+    <form novalidate>
+      ${campo("f-est", "Nombre del estudiante", "", "text", "Escribe el nombre del estudiante", 'list="dl-est"')}
+      <datalist id="dl-est">${estudiantesSug.map(s => `<option value="${esc(s.estudiante)}">${esc(s.curso)}</option>`).join("")}</datalist>
+      <div class="sugg" id="sugg-est" style="margin-bottom:10px"></div>
+
+      ${campo("f-cur", "Curso (ej. 10-A)", "", "text", "Escribe el curso", 'list="dl-cur"')}
+      <datalist id="dl-cur">${cursosSug.map(c => `<option value="${esc(c)}"></option>`).join("")}</datalist>
+
+      ${campo("f-can", "Cantidad", "1", "number", `Entre 1 y ${d}`, `max="${d}"`)}
+
+      ${campo("f-limite", "Fecha límite de devolución", defecto7Str, "date", "Selecciona una fecha válida", `min="${hoyStr}"`)}
+      <div class="sugg" style="margin-bottom:12px">
+        <button type="button" class="chip" data-dias="0">Hoy mismo</button>
+        <button type="button" class="chip" data-dias="1">Mañana</button>
+        <button type="button" class="chip" data-dias="3">En 3 días</button>
+        <button type="button" class="chip on" data-dias="7">En 7 días</button>
+      </div>
+
+      ${campoNotas("f-notas-p", "Observaciones del préstamo (opcional)", "", "Ej. Se entrega con cable de poder, revisar al devolver...")}
+      <div class="actions"><button type="button" class="btn text" data-x>Cancelar</button><button class="btn">Registrar préstamo</button></div>
+    </form>`);
+
+  const inpEst = $("#f-est", m);
+  const inpCur = $("#f-cur", m);
+  const contSugg = $("#sugg-est", m);
+
+  function actualizarSugerenciasEst(filtroTexto = "") {
+    const q = filtroTexto.trim().toLowerCase();
+    const coincidencias = q
+      ? estudiantesSug.filter(s => s.estudiante.toLowerCase().includes(q) || s.curso.toLowerCase().includes(q)).slice(0, 6)
+      : estudiantesSug.slice(0, 5);
+    contSugg.innerHTML = coincidencias.map(s =>
+      `<button type="button" class="chip" data-pick-est="${esc(s.estudiante)}" data-pick-cur="${esc(s.curso)}">${ico("person", 14)}${esc(s.estudiante)} · ${esc(s.curso)}</button>`
+    ).join("");
+    $$("[data-pick-est]", contSugg).forEach(btn => {
+      btn.addEventListener("click", () => {
+        inpEst.value = btn.dataset.pickEst;
+        inpCur.value = btn.dataset.pickCur;
+        contSugg.innerHTML = "";
+        $("#f-can", m).focus();
+      });
+    });
+  }
+  actualizarSugerenciasEst();
+
+  inpEst.addEventListener("input", () => {
+    const val = inpEst.value.trim();
+    actualizarSugerenciasEst(val);
+    const exacto = estudiantesSug.find(s => s.estudiante.toLowerCase() === val.toLowerCase());
+    if (exacto && exacto.curso) inpCur.value = exacto.curso;
+  });
+
+  $$("[data-dias]", m).forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$("[data-dias]", m).forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      $("#f-limite", m).value = toInputDate(sumarDias(+btn.dataset.dias));
+    });
+  });
+
+  $("form", m).addEventListener("submit", e => {
+    e.preventDefault();
+    const est = inpEst.value.trim();
+    const cur = inpCur.value.trim();
+    const can = parseInt($("#f-can", m).value, 10);
+    const fechaLim = parseFechaLocalFinDia($("#f-limite", m).value);
+    const notas = $("#f-notas-p", m).value.trim();
+
+    const a = marcar(m, "f-est", !est);
+    const b = marcar(m, "f-cur", !cur);
+    const c = marcar(m, "f-can", isNaN(can) || can < 1 || can > d);
+    const fMal = marcar(m, "f-limite", !fechaLim);
+    if (a || b || c || fMal) return;
+
+    m.cerrar();
+    prestar(p, est, cur, can, fechaLim, notas);
+  });
+}
+
+function dlgDevolver(pr) {
+  const maxCant = pr.cantidad || 1;
+  const esMultiple = maxCant > 1;
+  const m = modal(`<div class="big" data-i="replay" data-s="28"></div><h2>Registrar devolución</h2>
+    <p class="sub">${esc(pr.estudiante)} (${esc(pr.curso)})<br><b>${esc(pr.producto)}</b> · ${maxCant} unidad(es) pendiente(s)</p>
+    <form novalidate>
+      ${esMultiple ? `
+        ${campo("f-dev-can", `Cantidad a devolver (1 a ${maxCant})`, String(maxCant), "number", `Ingresa entre 1 y ${maxCant}`, `min="1" max="${maxCant}"`)}
+        <div class="sugg" style="margin-bottom:12px">
+          <button type="button" class="chip on" data-dev-all="${maxCant}">Devolver todo (${maxCant})</button>
+          ${maxCant > 2 ? `<button type="button" class="chip" data-dev-all="1">Solo 1 unidad</button>` : ""}
+        </div>
+      ` : ""}
+      ${campoNotas("f-dev-notas", "Observaciones de devolución (opcional)", "", "Ej. Devuelto en buen estado, devuelto con rayón, falta tapa...")}
+      <div class="actions"><button type="button" class="btn text" data-x>Cancelar</button><button class="btn">Confirmar devolución</button></div>
+    </form>`);
+
+  if (esMultiple) {
+    const inpCant = $("#f-dev-can", m);
+    $$("[data-dev-all]", m).forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$("[data-dev-all]", m).forEach(b => b.classList.remove("on"));
+        btn.classList.add("on");
+        inpCant.value = btn.dataset.devAll;
+      });
+    });
+  }
+
+  $("form", m).addEventListener("submit", e => {
+    e.preventDefault();
+    const cantDev = esMultiple ? parseInt($("#f-dev-can", m).value, 10) : 1;
+    if (esMultiple && marcar(m, "f-dev-can", isNaN(cantDev) || cantDev < 1 || cantDev > maxCant)) return;
+    const notaDev = $("#f-dev-notas", m).value.trim();
+    m.cerrar();
+    devolver(pr, cantDev, notaDev);
+  });
+}
+
+function dlgEliminar(p) {
+  const m = modal(`<div class="big" style="background:var(--error-c);color:var(--error)" data-i="del" data-s="28"></div><h2>Eliminar artículo</h2>
+    <p class="sub">¿Seguro que quieres eliminar "${esc(p.nombre)}"? Podrás deshacerlo unos segundos después.</p>
+    <div class="actions"><button class="btn text" data-x>Cancelar</button><button class="btn danger" id="ok">Eliminar</button></div>`);
+  $("#ok", m).addEventListener("click", () => { m.cerrar(); eliminarProducto(p); });
+}
+
+/* ===================== AVISOS ===================== */
+function toast(texto, deshacer) {
+  $$(".toast").forEach(t => t.remove());
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status");
+  t.innerHTML = `<span>${esc(texto)}</span>${deshacer ? "<button>Deshacer</button>" : ""}`;
+  document.body.appendChild(t);
+  $("button", t)?.addEventListener("click", () => { t.remove(); deshacer(); });
+  setTimeout(() => t.remove(), deshacer ? 8000 : 4500);
+}
+
+/* ===================== EVENTOS ===================== */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!e.target.closest(".menuwrap")) cerrarMenu();
+  if (!b) return;
+  const a = b.dataset.a, prod = () => productos.find(p => p.id === b.dataset.id);
+  switch (a) {
+    case "tab": irA(+b.dataset.k); break;
+    case "menu": abrirMenu(); break;
+    case "tema": modo = b.dataset.k; localStorage.setItem("tema", modo); aplicarTema(); cerrarMenu(); renderTodo(); break;
+    case "ciclo-tema": modo = oscuro ? "CLARO" : "OSCURO"; localStorage.setItem("tema", modo); aplicarTema(); break;
+    case "exp-inv": cerrarMenu(); exportarInventario(); break;
+    case "exp-pre": cerrarMenu(); exportarPrestamos(); break;
+    case "imprimir": imprimirPendientes(); break;
+    case "logout": cerrarSesion(); break;
+    case "nuevo": dlgProducto(null); break;
+    case "edit": prod() && dlgProducto(prod()); break;
+    case "del": prod() && dlgEliminar(prod()); break;
+    case "lend": prod() && dlgPrestar(prod()); break;
+    case "ret": { const p = prestamos.find(x => x.id === b.dataset.id); p && dlgDevolver(p); break; }
+    case "cat": filtro.cat = b.dataset.c || null; renderInventario(); pintarIconos(); break;
+    case "est": filtro.devueltos = b.dataset.d === "1"; renderPrestamos(); pintarIconos(); break;
+    case "his-tipo": filtro.tipoHis = b.dataset.t || null; renderHistorial(); pintarIconos(); break;
+    case "limpiar": { const i = $("#" + b.dataset.t); i.value = ""; i.dispatchEvent(new Event("input")); i.focus(); break; }
+  }
+});
+
+$("#q-inv").addEventListener("input", e => {
+  filtro.qInv = e.target.value;
+  e.target.parentElement.querySelector(".cl").classList.toggle("show", !!e.target.value);
+  renderInventario(); pintarIconos();
+});
+
+// Soporte para escáner de código de barras / QR (código exacto + Enter)
+$("#q-inv").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const code = e.target.value.trim();
+  if (!code) return;
+  const exacto = productos.find(p => (p.codigo || "").trim().toLowerCase() === code.toLowerCase());
+  if (exacto) {
+    e.preventDefault();
+    e.target.value = "";
+    filtro.qInv = "";
+    e.target.parentElement.querySelector(".cl").classList.remove("show");
+    renderInventario();
+    pintarIconos();
+    if (disponibles(exacto) > 0) {
+      dlgPrestar(exacto);
+    } else {
+      toast(`«${exacto.nombre}» (${exacto.codigo}) no tiene unidades disponibles`);
+    }
+  }
+});
+
+$("#q-pre").addEventListener("input", e => {
+  filtro.qPre = e.target.value;
+  e.target.parentElement.querySelector(".cl").classList.toggle("show", !!e.target.value);
+  renderPrestamos(); pintarIconos();
+});
+$("#q-his").addEventListener("input", e => {
+  filtro.qHis = e.target.value;
+  e.target.parentElement.querySelector(".cl").classList.toggle("show", !!e.target.value);
+  renderHistorial(); pintarIconos();
+});
+$("#orden").addEventListener("change", e => { filtro.orden = e.target.value; renderInventario(); pintarIconos(); });
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { const m = $$(".modal").pop(); if (m?.cerrable) m.cerrar(); cerrarMenu(); return; }
+  if (!usuarioActual) return;
+  const escribiendo = /input|textarea|select/i.test(document.activeElement?.tagName) || $(".modal");
+  if (escribiendo || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "/") {
+    e.preventDefault();
+    $(tab === 0 ? "#q-inv" : tab === 1 ? "#q-pre" : "#q-his").focus();
+  }
+  else if (e.key.toLowerCase() === "n") { e.preventDefault(); irA(0); dlgProducto(null); }
+  else if ("123".includes(e.key)) irA(+e.key - 1);
+});
+
+/* ===================== ARRANQUE ===================== */
+$("#dots").innerHTML = Array.from({ length: 28 }, (_, i) => `<circle cx="${210 + (i % 7) * 14}" cy="${22 + Math.floor(i / 7) * 14}" r="1.5"/>`).join("");
+const hashTab = { "#prestamos": 1, "#historial": 2 }[location.hash] || 0;
+tab = hashTab;
+pintarLogos();
+aplicarTema();
+pintarIconos();
+</script>
+</body>
+</html>

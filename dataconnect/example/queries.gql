@@ -1,0 +1,119 @@
+mutation CreateAuditLog($data: AuditLog_Data!) @auth(level: USER) {
+  auditLog_insert(data: $data)
+}
+
+mutation UpdateAuditLog($id: UUID!, $data: AuditLog_Data!) @auth(level: USER) {
+  auditLog_update(id: $id, data: $data)
+}
+
+mutation DeleteAuditLog($id: UUID!) @auth(level: USER) {
+  auditLog_delete(id: $id)
+}
+
+query GetAuditLog($id: UUID!) @auth(level: USER) {
+  auditLog(id: $id) {
+    timestamp actionDescription item { name } user { fullName }
+  }
+}
+
+query ListAuditLogs @auth(level: USER) {
+  auditLogs {
+    timestamp actionDescription
+  }
+}
+
+mutation CreateCategory($data: Category_Data!) @auth(level: USER) {
+  category_insert(data: $data)
+}
+
+mutation UpdateCategory($id: UUID!, $data: Category_Data!) @auth(level: USER) {
+  category_update(id: $id, data: $data)
+}
+
+mutation DeleteCategory($id: UUID!) @auth(level: USER) {
+  category_delete(id: $id)
+}
+
+query GetCategory($id: UUID!) @auth(level: PUBLIC, insecureReason: "Categories are public information for inventory tracking.") {
+  category(id: $id) {
+    name description
+  }
+}
+
+query ListCategories @auth(level: PUBLIC, insecureReason: "Categories are public information for inventory tracking.") {
+  categories {
+    name description
+  }
+}
+
+mutation CreateItem($data: Item_Data!) @auth(level: USER) {
+  item_insert(data: $data)
+}
+
+mutation UpdateItem($id: UUID!, $data: Item_Data!) @auth(level: USER) {
+  item_update(id: $id, data: $data)
+}
+
+mutation DeleteItem($id: UUID!) @auth(level: USER) {
+  item_delete(id: $id)
+}
+
+query GetItem($id: UUID!) @auth(level: PUBLIC, insecureReason: "Publicly accessible inventory items.") {
+  item(id: $id) {
+    name status description
+  }
+}
+
+query ListItems @auth(level: PUBLIC, insecureReason: "Publicly accessible inventory items.") {
+  items {
+    name status
+  }
+}
+
+mutation CreateLoan($data: Loan_Data!) @auth(level: USER) {
+  loan_insert(data: $data)
+}
+
+mutation UpdateLoan($id: UUID!, $data: Loan_Data!) @auth(level: USER) {
+  loan_update(id: $id, data: $data)
+}
+
+mutation DeleteLoan($id: UUID!) @auth(level: USER) {
+  loan_delete(id: $id)
+}
+
+query GetLoan($id: UUID!) @auth(level: USER) {
+  loan(id: $id) {
+    startDate expectedReturnDate status user { fullName }
+  }
+}
+
+query ListMyLoans @auth(level: USER) {
+  loans(where: { userId: { eq_expr: "auth.uid" } }) {
+    startDate expectedReturnDate status
+  }
+}
+
+mutation CreateUser($data: User_Data!) @auth(level: USER) {
+  user_insert(data: $data)
+}
+
+mutation UpdateCurrentUser($data: User_Data!) @auth(level: USER) {
+  user_update(key: { id_expr: "auth.uid" }, data: $data)
+}
+
+mutation DeleteCurrentUser @auth(level: USER) {
+  user_delete(key: { id_expr: "auth.uid" })
+}
+
+query GetCurrentUser @auth(level: USER) {
+  user(key: { id_expr: "auth.uid" }) {
+    fullName email role
+  }
+}
+
+query ListAllUsers @auth(level: USER) {
+  users {
+    fullName email role
+  }
+}

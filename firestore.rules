@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Verifica sesión activa y dominio institucional @cenisdecolombia.edu.co
+    function esInstitucionalCenis() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.matches('.*@cenisdecolombia\\.edu\\.co$');
+    }
+
+    // Colección de artículos del inventario
+    match /productos/{productoId} {
+      allow read: if esInstitucionalCenis();
+      allow create, update: if esInstitucionalCenis()
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.cantidad is int
+        && request.resource.data.cantidad >= 0
+        && request.resource.data.prestados is int
+        && request.resource.data.prestados >= 0
+        && request.resource.data.prestados <= request.resource.data.cantidad;
+      allow delete: if esInstitucionalCenis()
+        && resource.data.prestados == 0;
+    }
+
+    // Colección de préstamos activos e históricos
+    match /prestamos/{prestamoId} {
+      allow read: if esInstitucionalCenis();
+      allow create, update: if esInstitucionalCenis()
+        && request.resource.data.cantidad is int
+        && request.resource.data.cantidad >= 1
+        && request.resource.data.estudiante is string
+        && request.resource.data.estudiante.size() > 0;
+      allow delete: if false; // Los préstamos no se borran, se marcan como devueltos
+    }
+
+    // Colección de auditoría / historial de movimientos
+    match /movimientos/{movimientoId} {
+      allow read: if esInstitucionalCenis();
+      allow create: if esInstitucionalCenis()
+        && request.resource.data.tipo is string
+        && request.resource.data.producto is string;
+      allow update, delete: if false; // Bitácora inmutable
+    }
+
+    // Bloqueo por defecto para cualquier otra colección
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

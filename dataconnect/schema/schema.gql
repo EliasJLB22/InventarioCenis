@@ -1,0 +1,38 @@
+type User @table {
+  fullName: String!
+  email: String!
+  role: String!
+  status: String!
+  phoneNumber: String
+}
+
+type Category @table {
+  name: String!
+  description: String
+}
+
+type Item @table {
+  name: String!
+  category: Category!
+  status: String!
+  description: String
+  serialNumber: String
+  imageUrl: String
+}
+
+type Loan @table {
+  startDate: Timestamp!
+  expectedReturnDate: Timestamp!
+  status: String!
+  actualReturnDate: Timestamp
+  notes: String
+  user: User!
+  item: Item!
+}
+
+type AuditLog @table {
+  timestamp: Timestamp!
+  actionDescription: String!
+  item: Item!
+  user: User!
+}
