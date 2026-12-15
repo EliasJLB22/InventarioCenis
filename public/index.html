@@ -872,6 +872,19 @@ async function cerrarSesion() {
   }
 }
 
+async function cambiarCuenta() {
+  cerrarMenu();
+  detenerEscucha();
+  try {
+    await signOut(auth);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ hd: "cenisdecolombia.edu.co", prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    mostrarErrorAuth(traducirErrorAuth(err));
+  }
+}
+
 /* ===================== OPERACIONES CON TRANSACCIONES ATÓMICAS ===================== */
 const firmaUsuario = () => usuarioActual?.firma || "Usuario institucional";
 const mov = (tipo, producto, detalle) => ({
@@ -1402,6 +1415,7 @@ function abrirMenu() {
     ${T.map(([k, l, i]) => `<button data-a="tema" data-k="${k}">${ico(i, 20)}${l}${modo === k ? `<span class="ck">${ico("check", 20)}</span>` : ""}</button>`).join("")}<hr>
     <button data-a="exp-inv">${ico("download", 20)}Exportar inventario (Excel)</button>
     <button data-a="exp-pre">${ico("download", 20)}Exportar préstamos (Excel)</button><hr>
+    <button data-a="switch-account">${ico("person", 20)}Cambiar cuenta de Google</button>
     <button class="danger" data-a="logout">${ico("logout", 20)}Cerrar sesión</button>
   </div>`;
 }
@@ -1623,6 +1637,7 @@ document.addEventListener("click", e => {
     case "exp-pre": cerrarMenu(); exportarPrestamos(); break;
     case "imprimir": imprimirPendientes(); break;
     case "logout": cerrarSesion(); break;
+    case "switch-account": cambiarCuenta(); break;
     case "nuevo": dlgProducto(null); break;
     case "edit": prod() && dlgProducto(prod()); break;
     case "del": prod() && dlgEliminar(prod()); break;
